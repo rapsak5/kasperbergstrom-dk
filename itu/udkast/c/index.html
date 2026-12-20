@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasper Bergstrøm · ITU · Udkast C</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--side:#0d1a31;--card:#111f38;--card2:#16284a;--ink:#e9eef7;--mut:#9babc4;--line:#21365a;--y:#f0b416;--y2:#f7d266;--paper:#f6f3ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.015em}
+a{color:inherit}
+.ic{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.shell{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+/* sidepanel */
+aside{position:sticky;top:0;height:100vh;background:var(--side);border-right:1px solid var(--line);padding:30px 24px;display:flex;flex-direction:column;gap:22px;overflow-y:auto}
+.pp{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 18%;box-shadow:0 0 0 4px var(--side),0 0 0 6px var(--y)}
+.nm{font-size:22px;font-weight:800}
+.jb{color:var(--mut);font-size:14px;line-height:1.4;margin-top:4px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini div{background:var(--card);border-radius:12px;padding:10px 12px}
+.mini b{display:block;color:var(--y);font-size:22px;line-height:1.1}
+.mini span{font-size:12px;color:var(--mut);line-height:1.3;display:block}
+.vn{display:flex;flex-direction:column;gap:2px}
+.vn a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;text-decoration:none;color:var(--mut);font-weight:700;font-size:15px}
+.vn a .ic{width:20px;height:20px}
+.vn a:hover{background:var(--card);color:var(--ink)}
+.vn a.on{background:var(--y);color:var(--side)}
+.sc{margin-top:auto;display:grid;gap:6px;font-size:14px}
+.sc a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--mut);padding:4px 0}
+.sc a:hover{color:var(--y2)}
+/* indhold */
+main{padding:0 clamp(20px,5vw,70px) 100px}
+section{padding:clamp(56px,8vw,96px) 0;border-bottom:1px solid var(--line);max-width:1040px}
+.eb{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 Arial;letter-spacing:.14em;text-transform:uppercase;color:var(--y);background:#f0b41614;border:1px solid #f0b41640;padding:8px 12px;border-radius:99px;margin-bottom:18px}
+h2{font-size:clamp(28px,3.6vw,42px);max-width:22ch}
+.hero{padding-top:clamp(70px,12vw,140px)}
+.hero .k{color:var(--mut);margin-bottom:22px}.hero .k b{color:var(--y2)}
+.hero h1{font-size:clamp(40px,6.2vw,80px);max-width:13ch}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,#f0b41666 62%);color:var(--y2)}
+.hero p{font-size:19px;color:var(--mut);max-width:56ch;margin:26px 0 30px}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none}
+.btn.y{background:var(--y);color:var(--side)}.btn.o{border:1px solid var(--line);margin-left:8px}
+.typing::after{content:"";display:inline-block;width:.08em;height:.9em;background:var(--y);margin-left:.08em;vertical-align:-.05em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* brev */
+.lw{display:grid;grid-template-columns:1fr 260px;gap:26px;align-items:start;margin-top:30px}
+.paper{background:var(--paper);color:#1a2333;border-radius:6px;padding:clamp(26px,4vw,50px);box-shadow:0 30px 60px #0008;font-size:17px;position:relative}
+.paper::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,var(--y) 0 40px,#0d1a31 40px 80px);border-radius:6px 6px 0 0}
+.paper .to{font-size:13px;color:#6b7280;margin-bottom:18px}
+.paper p{margin:0 0 14px}
+.paper .note{font-size:13px;color:#6b7280}
+.sig{display:flex;gap:12px;align-items:center;margin-top:18px}
+.sig img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.sig span{display:block;color:#6b7280;font-size:14px}
+.fl{display:grid;gap:10px;position:sticky;top:30px}
+.fl div{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--y);border-radius:10px;padding:14px;font-size:14px;font-weight:700;display:flex;gap:10px}
+.fl .ic{color:var(--y)}
+@media(max-width:1100px){.lw{grid-template-columns:1fr}.fl{position:static;grid-template-columns:1fr 1fr}}
+/* match: målere */
+.mx{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;grid-template-columns:48px 1fr;gap:14px;cursor:pointer;transition:background .25s,border-color .25s;text-align:left;color:inherit;font:inherit}
+.mc:hover,.mc.on{background:var(--card2);border-color:var(--y)}
+.mc .mi{width:48px;height:48px;border-radius:12px;background:#f0b4161f;color:var(--y);display:grid;place-items:center}
+.mc .mi .ic{width:24px;height:24px}
+.mc h3{font-size:16px;line-height:1.3}
+.meter{height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--y),var(--y2));border-radius:3px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.mc.in .meter i{width:var(--v)}
+.mc .ev{grid-column:2;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.mc .ev>div{overflow:hidden}
+.mc.on .ev{grid-template-rows:1fr}
+.mc ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.mc li{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 9px;color:var(--ink)}
+.hint{color:var(--mut);font-size:14px;margin:10px 0 0}
+@media(max-width:760px){.mx{grid-template-columns:1fr}}
+/* cv: faner */
+.tabs{display:flex;gap:6px;margin:30px 0 18px;background:var(--card);padding:6px;border-radius:14px;width:max-content;max-width:100%;overflow-x:auto}
+.tabs button{flex:none;border:0;background:none;color:var(--mut);font:700 15px Arial;padding:11px 18px;border-radius:10px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.tabs button[aria-selected=true]{background:var(--y);color:var(--side)}
+.pane{display:none;gap:10px}.pane.on{display:grid;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px 1fr auto 20px;gap:14px;align-items:center;padding:14px 16px}
+.row summary::-webkit-details-marker{display:none}
+.row .lg{width:52px;height:52px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;gap:1px;overflow:hidden}
+.row .lg img{max-width:44px;max-height:40px;object-fit:contain}
+.row .lg.n2 img,.row .lg.n3 img{max-width:15px}
+.row .lg .ic{color:#0d1a31;width:24px;height:24px}
+.row b{display:block}.row summary span{display:block;color:var(--mut);font-size:14px}
+.row em{font-style:normal;font:700 12px Arial;color:var(--y2);white-space:nowrap}
+.row summary>.ic{color:var(--mut);transition:transform .3s}
+.row[open] summary>.ic{transform:rotate(180deg)}
+.row .body{padding:0 16px 16px 82px;color:var(--mut);font-size:15px}
+.row ul{margin:0;padding-left:16px}
+.tools{display:flex;flex-wrap:wrap;gap:6px}.tools span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px;color:var(--ink)}
+@media(max-width:560px){.row summary{grid-template-columns:44px 1fr 20px}.row em{display:none}.row .lg{width:44px;height:44px}.row .body{padding-left:16px}}
+/* portefølje: liste med forhåndsvisning */
+.pl{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.list{display:flex;flex-direction:column}
+.it{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,color .25s}
+.it b{font-size:18px}.it span{display:block;color:var(--mut);font-size:14px}
+.it .ic{color:var(--mut);transition:transform .25s}
+.it:hover,.it.on{padding-left:14px;color:var(--y2)}
+.it:hover .ic,.it.on .ic{transform:translate(3px,-3px);color:var(--y)}
+.pv{position:sticky;top:30px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);aspect-ratio:16/10}
+.pv img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:opacity .3s}
+.pv .cap{position:absolute;left:12px;bottom:12px;background:#08111fd9;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700}
+.it .th{display:none}
+@media(max-width:900px){.pl{grid-template-columns:1fr}.pv{display:none}.it{grid-template-columns:96px 1fr auto}.it .th{display:block;width:96px;aspect-ratio:16/10;border-radius:8px;overflow:hidden}.it .th img{width:100%;height:100%;object-fit:cover;object-position:top}}
+.pjs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.pj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;text-decoration:none}
+a.pj:hover{border-color:var(--y)}
+.pj .lo{height:54px;width:54px;border-radius:12px;background:#fff;display:grid;place-items:center;padding:7px}
+.pj .lo img{max-width:100%;max-height:100%;object-fit:contain}
+.pj .lo.mk{background:var(--y);color:var(--side);font-weight:900;font-size:11px;letter-spacing:.04em;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:0}
+.pj b{font-size:15px}.pj span{color:var(--mut);font-size:14px;line-height:1.4}
+.pj .u{color:var(--y2);font-size:13px;display:inline-flex;gap:5px;align-items:center}
+@media(max-width:900px){.pjs{grid-template-columns:1fr}}
+/* kontakt */
+#kontakt{border:0}
+.ctc{background:linear-gradient(135deg,var(--card2),var(--side));border:1px solid var(--line);border-radius:22px;padding:clamp(26px,5vw,50px)}
+.ctc p{color:var(--mut);font-size:18px;margin:12px 0 26px}
+.ways{display:flex;flex-wrap:wrap;gap:10px}
+.way{display:inline-flex;gap:10px;align-items:center;padding:14px 20px;border-radius:12px;background:var(--bg);border:1px solid var(--line);text-decoration:none;font-weight:700}
+.way:first-child{background:var(--y);color:var(--side);border-color:var(--y)}
+footer{color:var(--mut);font-size:13px;padding:24px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:1040px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+/* mobil: sidepanel bliver top og bundmenu */
+@media(max-width:960px){
+ .shell{grid-template-columns:1fr}
+ aside{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;padding:10px 16px;gap:12px;overflow:visible}
+ .pp{width:42px;height:42px;box-shadow:0 0 0 2px var(--y)}
+ .nm{font-size:16px}.jb,.mini,.sc{display:none}
+ .vn{position:fixed;left:10px;right:10px;bottom:74px;flex-direction:row;justify-content:space-between;background:var(--side);border:1px solid var(--line);border-radius:16px;padding:5px;box-shadow:0 10px 30px #0008}
+ .vn a{flex:1;flex-direction:column;gap:3px;padding:8px 2px;font-size:11px;justify-content:center}
+ body{padding-bottom:150px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.mc .meter i{width:var(--v)}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside id="side"></aside>
+<main id="main"></main>
+</div>
+<script src="../icons.js"></script>
+<script src="../content.js"></script>
+<script>
+boot();
+const L=C.letter;
+const nav=[['top','Start','spark'],['ansoegning','Ansøgning','mail'],['match','Match','target'],['cv','CV','brief'],['portefolje','Portefølje','layers'],['kontakt','Kontakt','phone']];
+document.getElementById('side').innerHTML=`
+<img class="pp" src="${IMG}portraet.jpg" alt="Portræt af Kasper Bergstrøm">
+<div><div class="nm">${esc(C.name)}</div><div class="jb">${esc(C.badge[0])}<br>${esc(C.badge[1])}</div></div>
+<div class="mini">${C.stats.map(s=>`<div><b data-n="${s.n}">${fmt(s.n)}</b><span>${esc(s.l)}</span></div>`).join('')}</div>
+<nav class="vn" id="vn">${nav.map(n=>`<a href="#${n[0]}">${ico(n[2])}<span>${n[1]}</span></a>`).join('')}</nav>
+<div class="sc"><a href="tel:${C.contact.tel}">${ico('phone')}${esc(C.contact.phone)}</a><a href="mailto:${C.contact.mail}">${ico('mail')}${esc(C.contact.mail)}</a></div>`;
+const row=x=>`<details class="row"><summary><span class="lg n${x.l?x.l.length:1}">${logos(x)}</span><div><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div>${x.y?`<em>${esc(x.y)}</em>`:'<i></i>'}${ico('chev')}</summary><div class="body">${x.tools?`<div class="tools">${x.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:`<ul>${x.d.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`}</div></details>`;
+document.getElementById('main').innerHTML=`
+<section class="hero" id="top">
+ <div class="k">${esc(C.to)} · <b>${esc(C.job)}</b></div>
+ <h1>${esc(C.h1[0])} <em class="typing">${esc(C.h1[1])}</em> ${esc(C.h1[2])}</h1>
+ <p>${esc(C.lead)}</p>
+ <a class="btn y" href="#ansoegning">Læs ansøgningen ${ico('chev')}</a><a class="btn o" href="#cv">Se CV</a>
+</section>
+
+<section id="ansoegning">
+ <div class="eb">${ico('mail')}Ansøgning</div><h2>Vi kender hinanden. Her er resten.</h2>
+ <div class="lw">
+  <article class="paper rv"><div class="to">${esc(L.to)}</div>${L.p.map(p=>`<p>${esc(p)}</p>`).join('')}<p class="note">${esc(L.note)}</p>
+   <div class="sig"><img src="${IMG}portraet.jpg" alt=""><div><b>${esc(C.name)}</b><span>${esc(C.contact.phone)} · ${esc(C.contact.mail)}</span></div></div></article>
+  <div class="fl">${C.facts.map(f=>`<div class="rv">${ico('check')}<span>${esc(f)}</span></div>`).join('')}</div>
+ </div>
+</section>
+
+<section id="match">
+ <div class="eb">${ico('target')}Match</div><h2>Det I søger, og det jeg har med</h2>
+ <p class="hint">Tryk på et krav for at se, hvor erfaringen kommer fra.</p>
+ <div class="mx">${C.match.map((m,k)=>`<button type="button" class="mc rv${k===0?' on':''}" aria-expanded="${k===0}"><span class="mi">${ico(m.i)}</span><span><h3>${esc(m.t)}</h3><span class="meter"><i style="--v:${m.lvl*20}%"></i></span></span><span class="ev"><span><ul>${m.e.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></span></span></button>`).join('')}</div>
+</section>
+
+<section id="cv">
+ <div class="eb">${ico('brief')}CV</div><h2>Erfaring, uddannelse og mig</h2>
+ <div class="tabs" role="tablist">${C.cv.map((g,i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-i="${i}">${ico(g.i)}${esc(g.g)}</button>`).join('')}</div>
+ ${C.cv.map((g,i)=>`<div class="pane${i===0?' on':''}" role="tabpanel">${g.items.map(row).join('')}</div>`).join('')}
+</section>
+
+<section id="portefolje">
+ <div class="eb">${ico('layers')}Portefølje</div><h2>Ting jeg har bygget</h2>
+ <p class="hint">${esc(C.sitesLead)}</p>
+ <div class="pl">
+  <div class="list">${C.sites.map((s,i)=>`<a class="it${i===0?' on':''}" href="${s.u}" data-i="${i}"><span class="th"><img src="${IMG}sites/${s.img}.jpg" alt="" loading="lazy"></span><span><b>${esc(s.n)}</b><span>${esc(s.p)}</span></span>${ico('ext')}</a>`).join('')}</div>
+  <div class="pv"><img id="pvi" src="${IMG}sites/${C.sites[0].img}.jpg" alt=""><span class="cap" id="pvc">${esc(C.sites[0].d)}</span></div>
+ </div>
+ <div class="pjs">${C.projects.map(p=>`<${p.u?`a href="${p.u}"`:'div'} class="pj rv"><span class="lo${p.logo?'':' mk'}">${p.logo?`<img src="${IMG}${p.logo}" alt="">`:`${ico(p.icon)}${esc(p.mark)}`}</span><b>${esc(p.n)}</b><span>${esc(p.p)}</span>${p.u?`<span class="u">${esc(p.d)} ${ico('ext')}</span>`:''}</${p.u?'a':'div'}>`).join('')}</div>
+</section>
+
+<section id="kontakt"><div class="ctc rv">
+ <h2>${esc(C.contact.h)}</h2><p>${esc(C.contact.p)}</p>
+ <div class="ways"><a class="way" href="tel:${C.contact.tel}">${ico('phone')}${esc(C.contact.phone)}</a><a class="way" href="mailto:${C.contact.mail}">${ico('mail')}${esc(C.contact.mail)}</a><a class="way" href="https://${C.contact.web}">${ico('globe')}${esc(C.contact.web)}</a></div>
+</div></section>
+<footer><span>${esc(C.foot[0])}</span><span>${esc(C.foot[1])}</span></footer>`;
+// match
+document.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{const on=!b.classList.contains('on');document.querySelectorAll('.mc').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-expanded','false')});if(on){b.classList.add('on');b.setAttribute('aria-expanded','true')}});
+// faner
+const tabs=[...document.querySelectorAll('.tabs button')],panes=[...document.querySelectorAll('.pane')];
+tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t));panes.forEach((p,i)=>p.classList.toggle('on',i==t.dataset.i))});
+// portefølje forhåndsvisning
+const pvi=document.getElementById('pvi'),pvc=document.getElementById('pvc'),its=[...document.querySelectorAll('.it')];
+its.forEach(a=>a.addEventListener('mouseenter',()=>{const s=C.sites[a.dataset.i];its.forEach(x=>x.classList.toggle('on',x===a));pvi.style.opacity=.2;setTimeout(()=>{pvi.src=IMG+'sites/'+s.img+'.jpg';pvc.textContent=s.d;pvi.style.opacity=1},150)}));
+// nav
+const links=[...document.querySelectorAll('#vn a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<200)k=i});links.forEach((a,j)=>a.classList.toggle('on',j===k))})},{passive:true});
+links[0].classList.add('on');
+countUp();reveal();
+</script>
+</body>
+</html>
