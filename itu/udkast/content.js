@@ -20,9 +20,9 @@ const C = {
     'Har holdt oplæg for ITU\u2019s administration'
   ],
   letter: {
-    to: 'Til Annelise Agertoft og ansættelsesudvalget, Learning Support, IT-Universitetet',
+    to: 'Til Learning Support og ansættelsesudvalget, IT-Universitetet',
     p: [
-      'Kære Annelise',
+      'Kære Learning Support',
       'Vi kender jo lidt til hinanden og mødtes sidst i Malmø. Så jeg går direkte til sagen.',
       'Jeg har været pædagogisk konsulent på KU siden 2020, i Læringsenheden på SCIENCE, og før det på SDU. På SDU koordinerede og underviste jeg på universitetspædagogikum med 40 til 60 deltagere og udviklede instruktorpædagogikum. På KU vejleder jeg undervisere og underviser instruktorer.',
       'Derfor søger jeg stillingen i Learning Support. Den samler det, jeg har arbejdet med i otte år: universitetspædagogik, læringsteknologi og kompetenceudvikling af undervisere.',
