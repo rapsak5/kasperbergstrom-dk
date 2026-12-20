@@ -31,9 +31,9 @@ nav .w{display:flex;align-items:center;gap:18px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 17px Arial,Helvetica,sans-serif;white-space:nowrap}
 .brand img{width:36px;height:36px;flex:none;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--y)}
 .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.links a{text-decoration:none;font-size:15px;padding:8px 12px;border-radius:99px;color:#c9d4e8;white-space:nowrap}
+.links a{flex:none;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px;line-height:1;padding:10px 14px;border-radius:99px;color:#c9d4e8;white-space:nowrap}
 .links a:hover,.links a.on{color:var(--navy);background:var(--y)}
-@media(max-width:720px){.brand span{display:none}}
+@media(max-width:720px){.brand span{display:none}nav .w{gap:10px}.links{gap:2px}.links a{font-size:14px;padding:9px 11px}}
 </style>
 <nav><div class="w">
 <a class="brand" href="#top"><img src="img/portraet.jpg" alt=""><span>Kasper Bergstrøm</span></a>
@@ -290,12 +290,12 @@ const ico=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const REQ=[
-{t:'Erfaring med kompetenceudvikling og kursusplanlægning',i:'users',lvl:5,h:'Planlagt og holdt forløb for undervisere i otte år',e:['Koordinator og underviser på universitetspædagogikum på SDU, 40 til 60 deltagere','Udviklede og holdt instruktorpædagogikum','79 AI-workshops og webinarer for 3.593 deltagere','Kompetenceudvikling i AI for både VIP og TAP på KU']},
+{t:'Erfaring med kompetenceudvikling og kursusplanlægning',i:'users',lvl:5,h:'Planlagt og holdt forløb for undervisere i otte år',e:['Koordinator og underviser på universitetspædagogikum på SDU','Udviklede og holdt instruktorpædagogikum','79 AI-workshops og webinarer for 3.593 deltagere','Kompetenceudvikling i AI for både VIP og TAP på KU']},
 {t:'Erfaring med forskellige systemer',i:'monitor',lvl:5,h:'LMS, video, AI og alt det imellem',e:['Superbruger i Absalon (Canvas), MS365 og Zoom','Speciale om implementering af et nyt LMS på DTU','LMS-design for University of Jordan','Onlinekurser i Articulate Rise til University of Glasgow','Streaming og hybrid undervisning på KU']},
 {t:'Hvordan studerende lærer med AI',i:'spark',lvl:5,h:'AI i undervisningen er mit hovedspor lige nu',e:['Med i de fleste af KU\u2019s AI-processer, blandt andet CRAFT','Workshops for undervisere på KU, DTU, RUC og AU, og oplæg for ITU\u2019s administration','Bygger selv AI-tutorer og værktøjer for at forstå, hvad de kan']},
-{t:'Rådgive ledere i strategiske projekter',i:'bulb',lvl:4,h:'Fra indstillinger til ledelsen til organisatorisk omstilling',e:['Indstillinger til ledelsen om delresultater i CRAFT','Notat om medieproduktion på Frederiksberg Campus','Fællestillidsrepræsentant for 150 AC-medarbejdere']},
-{t:'Formidle god praksis via intranet og workshops',i:'share',lvl:5,h:'Formidling er det, jeg laver hver uge',e:['Guide til undervisere om Absalon under ændrede rammer, koblet til KUnet','Workshops og webinarer i mange formater, fra 30 minutter til halve dage','Video og podcast gennem Berg-Streaming']},
-{t:'Planlægning, detaljer og egen administration',i:'cal',lvl:4,h:'Mange bolde, styr på dem alle',e:['Har drevet et pædagogikum fra planlægning til drift','Driver egen virksomhed med tilbud, booking og fakturering','Koordinerer studentermedhjælpere og medieproduktion']},
+{t:'Rådgive ledere i strategiske projekter',i:'bulb',lvl:4,h:'Fra indstillinger til ledelsen til organisatorisk omstilling',e:['Utallige indstillinger til ledelsen','Rådgivning i strategiske projekter om streaming, Absalon og medieproduktion','Fællestillidsrepræsentant for 150 AC-medarbejdere']},
+{t:'Formidle god praksis via intranet og workshops',i:'share',lvl:5,h:'Formidling er det, jeg laver hver uge',e:['Utallige tutorials og guides til undervisere','Med til at opbygge vores OBL-side og flere af vores større Absalon-projekter','Workshops og webinarer i mange formater, fra 30 minutter til halve dage','Video og podcast gennem Berg-Streaming']},
+{t:'Planlægning, detaljer og egen administration',i:'cal',lvl:4,h:'Mange bolde, styr på dem alle',e:['Koordinerer studentermedhjælpere og medieproduktion','Har drevet et pædagogikum fra planlægning til drift','Driver egen virksomhed med tilbud, booking og fakturering']},
 {t:'Engelsk i det daglige',i:'lang',lvl:4,h:'Flydende, også foran et publikum',e:['Engelsksprogede workshops for internationale miljøer','Kursus og webinar for University of Glasgow','Engelsk er arbejdssprog i mange af mine kundeopgaver']},
 {t:'Kandidatgrad i pædagogik og læring',i:'cap',lvl:5,h:'Pædagogik i bunden, IT og læring ovenpå',e:['Bachelor i pædagogik, Københavns Universitet','Cand.it. i IT, Læring og Organisatorisk Omstilling, Aalborg Universitet']}
 ];
@@ -305,7 +305,7 @@ reqs.addEventListener('click',e=>{const b=e.target.closest('.req');if(!b)return;
 
 const CV=[
 {g:'Joberfaring',i:'brief',items:[
-{t:'Pædagogisk konsulent',s:'Københavns Universitet, SCIENCE, Læringsenheden',y:'2020 til nu',l:['ku-mark'],d:['AI-specialist med kompetenceudvikling for VIP og TAP','Med i de fleste af KU\u2019s AI-processer, herunder CRAFT','Superbruger og projektdeltager i Absalon (Canvas)','Undervisning af instruktorer i Absalon og undervisning ved semesterstart','Udvikling af streaming og hybrid undervisning','Koordinering af medieproduktion og studentermedhjælpere','Bestyrelsesmedlem i DUN, Dansk Universitetspædagogisk Netværk','Gode erfaringer med fondsansøgninger']},
+{t:'Pædagogisk konsulent og e-læringskonsulent',s:'Københavns Universitet, SCIENCE, Læringsenheden',y:'2020 til nu',l:['ku-mark'],d:['AI-specialist med kompetenceudvikling for VIP og TAP','Med i de fleste af KU\u2019s AI-processer, herunder CRAFT','Superbruger og projektdeltager i Absalon (Canvas)','Undervisning af instruktorer i Absalon og undervisning ved semesterstart','Udvikling af streaming og hybrid undervisning','Koordinering af medieproduktion og studentermedhjælpere','Bestyrelsesmedlem i DUN, Dansk Universitetspædagogisk Netværk','Gode erfaringer med fondsansøgninger']},
 {t:'Pædagogisk konsulent',s:'Syddansk Universitet',y:'2018 til 2020',l:['sdu'],d:['Koordinator og underviser på universitetspædagogikum med 40 til 60 deltagere','Udvikling og afholdelse af instruktorpædagogikum','Workshops om peer feedback']},
 {t:'AI Workshop',s:'Egen virksomhed, ai-workshop.dk',y:'Sideløbende',l:['aiw-mark'],d:['79 workshops og webinarer om generativ AI for 3.593 deltagere','Kunder blandt andet KU, ITU, DTU, RUC, Aarhus Universitet og University of Glasgow','Også kommuner, faglige organisationer, pharma og private virksomheder','Fokus på deltagernes egne opgaver: prøv, reflektér, justér','Desuden Berg-Streaming (video, podcast, streaming) og PharmaConsulting.ai']},
 {t:'Fællestillidsrepræsentant',s:'AC-TAP, Frederiksberg Campus, KU',y:'Siden 2025',l:['ku-mark'],d:['Repræsenterer omkring 150 medlemmer','Dialog med ledelsen om organisationsændringer, løn og vilkår']},
@@ -330,7 +330,7 @@ document.getElementById('closeAll').onclick=()=>grid.querySelectorAll('details')
 
 const links=[...document.querySelectorAll('.links a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const mark=i=>links.forEach((a,j)=>a.classList.toggle('on',j===i));
+const mark=i=>{links.forEach((a,j)=>a.classList.toggle('on',j===i));const a=links[i],L=a&&a.parentElement;if(a&&L.scrollWidth>L.clientWidth){const x=a.offsetLeft-(L.clientWidth-a.offsetWidth)/2;if(Math.abs(L.scrollLeft-x)>4)L.scrollLeft=x}};
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id=='#top'?document.body:document.querySelector(id);if(!t)return;e.preventDefault();const y=id=='#top'?0:t.getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:calm?'auto':'smooth'});const i=links.indexOf(a);if(i>-1)mark(i)}));
 let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;let k=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<140)k=i});mark(k)})},{passive:true});
 
