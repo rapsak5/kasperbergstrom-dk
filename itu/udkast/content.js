@@ -113,7 +113,7 @@ function reveal() {
 function boot() {
   document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${ICONS}</svg>`);
   const cur = location.pathname.replace(/\/$/, '').split('/').pop();
-  document.body.insertAdjacentHTML('beforeend', `<div class="udk" role="navigation" aria-label="Skift udkast"><span>Udkast</span>${['a', 'b', 'c'].map(k => `<a href="../${k}/"${k === cur ? ' aria-current="page"' : ''}>${k.toUpperCase()}</a>`).join('')}</div>`);
+  document.body.insertAdjacentHTML('beforeend', `<div class="udk" role="navigation" aria-label="Skift udkast"><span>Udkast</span>${['a', 'b', 'c', 'd'].map(k => `<a href="../${k}/"${k === cur ? ' aria-current="page"' : ''}>${k.toUpperCase()}</a>`).join('')}</div>`);
   const st = document.createElement('style');
   st.textContent = `.udk{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:999;display:flex;align-items:center;gap:4px;padding:5px;border-radius:99px;background:#0d1a31;box-shadow:0 8px 30px #0006;font:700 14px Arial,Helvetica,sans-serif}.udk span{color:#a4b1c6;padding:0 10px 0 12px;font-weight:400}.udk a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;text-decoration:none}.udk a[aria-current]{background:#e3a600;color:#0d1a31}@media print{.udk{display:none}}`;
   document.head.appendChild(st);

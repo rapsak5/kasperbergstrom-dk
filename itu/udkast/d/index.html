@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasper Bergstrøm · ITU · Udkast D</title>
+<style>
+:root{color-scheme:light;--navy:#0d1a31;--navy2:#1b3157;--y:#e3a600;--y2:#f6d77a;--ys:#fdf4d8;--bg:#f2f4f8;--card:#fff;--ink:#132036;--mut:#5d6878;--line:#e2e7ef;--r:22px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;padding-bottom:80px}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.015em}
+a{color:inherit}
+.ic{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.w{max-width:1200px;margin:0 auto;padding:0 18px}
+section{padding:56px 0}
+.hd{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.hd h2{font-size:clamp(26px,3.6vw,38px)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--y);margin-bottom:8px}
+/* sidepanel fra C */
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;background:var(--navy);color:#fff;padding:28px 18px;display:flex;flex-direction:column;gap:22px;overflow-y:auto}
+.who{display:flex;flex-direction:column;gap:12px}
+.who img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 18%;box-shadow:0 0 0 3px var(--navy),0 0 0 5px var(--y)}
+.who b{font-size:19px}.who span{color:#a4b1c6;font-size:13px;line-height:1.4;display:block;margin-top:2px}
+.vn{display:flex;flex-direction:column;gap:2px}
+.vn a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;text-decoration:none;color:#a4b1c6;font-weight:700;font-size:15px;line-height:1}
+.vn a .ic{width:20px;height:20px}
+.vn a:hover{background:#ffffff12;color:#fff}
+.vn a.on{background:var(--y);color:var(--navy)}
+.sc{margin-top:auto;display:grid;gap:4px;font-size:13px}
+.sc a{display:flex;gap:10px;align-items:center;text-decoration:none;color:#a4b1c6;padding:4px 0}
+.sc a:hover{color:var(--y2)}
+@media(max-width:960px){
+ .shell{grid-template-columns:1fr}
+ aside{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;padding:10px 16px;gap:12px;overflow:visible}
+ .who{flex-direction:row;align-items:center;gap:10px}.who img{width:40px;height:40px;box-shadow:0 0 0 2px var(--y)}.who b{font-size:16px}.who span,.sc{display:none}
+ .vn{position:fixed;left:10px;right:10px;bottom:74px;flex-direction:row;background:var(--navy);border-radius:16px;padding:5px;box-shadow:0 10px 30px #0006;z-index:40}
+ .vn a{flex:1;flex-direction:column;gap:4px;padding:8px 2px;font-size:11px;justify-content:center}
+ body{padding-bottom:150px}
+}
+/* bento hero */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(120px,auto);gap:14px;padding-top:24px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative;overflow:hidden}
+.t.intro{grid-column:span 3;grid-row:span 2;background:var(--navy);color:#fff;border:0;padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.intro .k{color:#c9d4e8;font-size:14px}.intro .k b{color:var(--y2)}
+.intro h1{font-size:clamp(34px,5.4vw,64px);max-width:15ch}
+.intro h1 em{font-style:normal;color:var(--y)}
+.intro p{color:#c9d4e8;font-size:18px;max-width:58ch;margin:0}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:99px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.y{background:var(--y);color:var(--navy)}.btn.o{border:2px solid #ffffff40;color:#fff}
+.t.pic{grid-row:span 2;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:36px 24px}
+.circ{position:relative;width:min(100%,260px);aspect-ratio:1}
+.circ img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 18%;position:relative;z-index:1;display:block}
+.circ::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:3px solid var(--y);border-right-color:transparent;border-bottom-color:transparent;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pic .bdg{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.3;text-align:left}
+.pic .bdg .ic{color:var(--y);width:26px;height:26px}
+.t.st{display:flex;flex-direction:column;justify-content:center}
+.st b{font-size:clamp(34px,4vw,48px);line-height:1;color:var(--navy)}
+.st span{color:var(--mut);font-size:14px;margin-top:6px}
+.st:nth-child(odd of .st){background:var(--ys);border-color:#f2e2ad}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.t.intro{grid-column:span 2;grid-row:auto}.t.pic{grid-column:span 2;grid-row:auto;min-height:0;aspect-ratio:4/3}}
+/* ansøgning */
+.app{display:grid;grid-template-columns:320px 1fr;gap:14px}
+.facts{display:grid;gap:10px;align-content:start}
+.fa{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:flex-start;font-weight:700;font-size:15px;line-height:1.35}
+.fa .ic{color:#fff;background:var(--y);border-radius:50%;padding:5px;width:28px;height:28px}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,4vw,46px);font-size:17px}
+.paper .to{font-size:13px;color:var(--mut);margin-bottom:18px}
+.paper p{margin:0 0 14px;max-width:66ch}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s}
+.more>div{overflow:hidden}
+.paper.open .more{grid-template-rows:1fr}
+.rd{border:0;background:var(--ys);color:var(--navy);font:700 15px Arial;padding:12px 18px;border-radius:99px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.paper.open .rd{display:none}
+.note{font-size:13px;color:var(--mut)}
+.sig{display:flex;gap:12px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.sig img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.sig span{display:block;color:var(--mut);font-size:14px}
+@media(max-width:860px){.app{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.facts{grid-template-columns:1fr}}
+/* match */
+#match{background:#fff;border-block:1px solid var(--line);margin:30px 0}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.m{background:var(--bg);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s}
+.m:hover{transform:translateY(-3px);box-shadow:0 14px 34px #0d1a3114}
+.m .mi{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--y)}
+.m:nth-child(even) .mi{background:var(--y);color:var(--navy)}
+.m .mi .ic{width:34px;height:34px;stroke-width:1.7}
+.m h3{font-size:17px;line-height:1.25}
+.m ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.m li{font-size:14px;color:var(--mut);display:flex;gap:8px;line-height:1.35}
+.m li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--y);margin-top:7px;flex:none}
+@media(max-width:1100px){.mg{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.mg{grid-template-columns:1fr}}
+/* cv */
+.cvg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px;align-items:start}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.grp h3{display:flex;gap:10px;align-items:center;font-size:18px;padding:14px 12px 10px}
+.grp h3 .ic{color:var(--y)}
+details{border-radius:14px}
+details+details{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--bg);border-radius:14px}
+.lg{width:44px;height:44px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;gap:2px;overflow:hidden}
+.lg img{max-width:40px;max-height:36px;object-fit:contain}
+.lg.n2 img,.lg.n3 img{max-width:13px}
+.lg .ic{color:var(--navy)}
+summary b{display:block;font-size:15px;line-height:1.25}
+summary span{display:block;font-size:13px;color:var(--mut)}
+summary em{font-style:normal;font-size:12px;font-weight:700;color:var(--navy);background:var(--ys);padding:4px 8px;border-radius:99px;white-space:nowrap}
+.body{padding:0 12px 14px 68px;font-size:14px;color:var(--mut)}
+.body ul{margin:0;padding-left:16px}.body li{margin:3px 0}
+.tools{display:flex;flex-wrap:wrap;gap:6px}.tools span{background:var(--bg);border-radius:99px;padding:4px 10px;font-size:13px}
+@media(max-width:1000px){.cvg{grid-template-columns:1fr}}
+/* portefølje */
+.sites{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.site{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.site:hover{transform:translateY(-3px);box-shadow:0 14px 34px #0d1a3114}
+.site .sh{aspect-ratio:16/9;overflow:hidden;background:var(--bg)}
+.site .sh img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s}
+.site:hover .sh img{transform:scale(1.04)}
+.site .tx{padding:16px 18px}
+.site h3{font-size:16px}.site p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.projs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.pj{background:var(--navy);color:#fff;border-radius:var(--r);padding:20px;display:flex;gap:14px;align-items:center;text-decoration:none}
+.pj .pl{width:64px;height:64px;border-radius:16px;background:#fff;display:grid;place-items:center;flex:none;padding:8px}
+.pj .pl img{max-width:100%;max-height:100%;object-fit:contain}
+.pj .pl.mk{background:var(--y);color:var(--navy);font-weight:900;font-size:13px;letter-spacing:.04em;flex-direction:column;gap:2px}
+.pj .pl.mk .ic{width:22px;height:22px}
+.pj b{display:block}.pj span{color:#c9d4e8;font-size:14px;line-height:1.35;display:block}
+.pj .u{color:var(--y2);font-size:13px;margin-top:4px;display:inline-flex;gap:4px;align-items:center}
+@media(max-width:900px){.sites{grid-template-columns:1fr 1fr}.projs{grid-template-columns:1fr}}
+@media(max-width:520px){.sites{grid-template-columns:1fr}}
+/* kontakt */
+.ct{background:var(--y);border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;color:var(--navy)}
+.ct h2{font-size:clamp(30px,4vw,46px)}
+.ct p{margin:10px 0 0;font-size:17px}
+.ways{display:grid;gap:10px}
+.way{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:16px 18px;text-decoration:none;font-weight:700}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+footer{padding:28px 0;color:var(--mut);font-size:13px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside id="side"></aside>
+
+<main id="top"></main>
+</div>
+<script src="../icons.js"></script>
+<script src="../content.js"></script>
+<script>
+boot();
+const NAV=[['top','Start','spark'],['ansoegning','Ansøgning','mail'],['match','Match','target'],['cv','CV','brief'],['portefolje','Portefølje','layers'],['kontakt','Kontakt','phone']];
+document.getElementById('side').innerHTML=`<div class="who"><img src="${IMG}portraet.jpg" alt=""><div><b>${esc(C.name)}</b><span>${esc(C.badge[0])}<br>${esc(C.badge[1])}</span></div></div>
+<nav class="vn" id="vn">${NAV.map(n=>`<a href="#${n[0]}">${ico(n[2])}<span>${n[1]}</span></a>`).join('')}</nav>
+<div class="sc"><a href="tel:${C.contact.tel}">${ico('phone')}${esc(C.contact.phone)}</a><a href="mailto:${C.contact.mail}">${ico('mail')}${esc(C.contact.mail)}</a></div>`;
+const L=C.letter;
+document.getElementById('top').innerHTML=`
+<div class="w"><div class="bento">
+ <div class="t intro rv"><div class="k">${esc(C.to)} · <b>${esc(C.job)}</b></div>
+  <h1>${esc(C.h1[0])} <em>${esc(C.h1[1])}</em> ${esc(C.h1[2])}</h1>
+  <p>${esc(C.lead)}</p>
+  <div class="btns"><a class="btn y" href="#ansoegning">Læs ansøgningen ${ico('chev')}</a><a class="btn o" href="#cv">Se CV</a></div></div>
+ <div class="t pic rv"><div class="circ"><img src="${IMG}portraet.jpg" alt="Portræt af Kasper Bergstrøm"></div><div class="bdg">${ico('cap')}<span><b>${esc(C.badge[0])}</b><br>${esc(C.badge[1])}</span></div></div>
+ ${C.stats.map(s=>`<div class="t st rv"><b data-n="${s.n}">${fmt(s.n)}</b><span>${esc(s.l)}</span></div>`).join('')}
+</div></div>
+
+<section id="ansoegning"><div class="w">
+ <div class="hd"><div><div class="tag">${ico('mail')}Ansøgning</div><h2>Vi kender hinanden. Her er resten.</h2></div></div>
+ <div class="app">
+  <div class="facts">${C.facts.map(f=>`<div class="fa rv">${ico('check')}<span>${esc(f)}</span></div>`).join('')}</div>
+  <article class="paper rv" id="paper"><div class="to">${esc(L.to)}</div>
+   ${L.p.slice(0,4).map(p=>`<p>${esc(p)}</p>`).join('')}
+   <button class="rd" type="button" id="rd">Læs resten af brevet ${ico('chev')}</button>
+   <div class="more"><div>${L.p.slice(4).map(p=>`<p>${esc(p)}</p>`).join('')}<p class="note">${esc(L.note)}</p></div></div>
+   <div class="sig"><img src="${IMG}portraet.jpg" alt=""><div><b>${esc(C.name)}</b><span>${esc(C.contact.phone)} · ${esc(C.contact.mail)}</span></div></div>
+  </article>
+ </div>
+</div></section>
+
+<section id="match"><div class="w">
+ <div class="hd"><div><div class="tag">${ico('target')}Match</div><h2>Det I søger, og det jeg har med</h2></div></div>
+ <div class="mg">${C.match.map(m=>`<div class="m rv"><div class="mi">${ico(m.i)}</div><h3>${esc(m.t)}</h3><ul>${m.e.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>`).join('')}</div>
+</div></section>
+
+<section id="cv"><div class="w">
+ <div class="hd"><div><div class="tag">${ico('brief')}CV</div><h2>Klik for detaljer</h2></div></div>
+ <div class="cvg">${C.cv.map(g=>`<div class="grp rv"><h3>${ico(g.i)}${esc(g.g)}</h3>${g.items.map(x=>`<details><summary><span class="lg n${x.l?x.l.length:1}">${logos(x)}</span><div><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div>${x.y?`<em>${esc(x.y)}</em>`:'<i></i>'}</summary><div class="body">${x.tools?`<div class="tools">${x.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:`<ul>${x.d.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`}</div></details>`).join('')}</div>`).join('')}</div>
+</div></section>
+
+<section id="portefolje"><div class="w">
+ <div class="hd"><div><div class="tag">${ico('layers')}Portefølje</div><h2>Ting jeg har bygget</h2></div><p style="color:var(--mut);margin:0;max-width:34ch">${esc(C.sitesLead)}</p></div>
+ <div class="sites">${C.sites.map(s=>`<a class="site rv" href="${s.u}"><div class="sh"><img src="${IMG}sites/${s.img}.jpg" alt="Forsiden af ${esc(s.n)}" loading="lazy"></div><div class="tx"><h3>${esc(s.n)}</h3><p>${esc(s.p)}</p></div></a>`).join('')}</div>
+ <div class="projs">${C.projects.map(p=>`<${p.u?`a href="${p.u}"`:'div'} class="pj rv"><span class="pl${p.logo?'':' mk'}">${p.logo?`<img src="${IMG}${p.logo}" alt="">`:`${ico(p.icon)}${esc(p.mark)}`}</span><span><b>${esc(p.n)}</b><span>${esc(p.p)}</span>${p.u?`<span class="u">${esc(p.d)} ${ico('ext')}</span>`:''}</span></${p.u?'a':'div'}>`).join('')}</div>
+</div></section>
+
+<section id="kontakt"><div class="w"><div class="ct rv">
+ <div><h2>${esc(C.contact.h)}</h2><p>${esc(C.contact.p)}</p></div>
+ <div class="ways"><a class="way" href="tel:${C.contact.tel}">${ico('phone')}${esc(C.contact.phone)}</a><a class="way" href="mailto:${C.contact.mail}">${ico('mail')}${esc(C.contact.mail)}</a><a class="way" href="https://${C.contact.web}">${ico('globe')}${esc(C.contact.web)}</a></div>
+</div></div></section>
+<footer><div class="w"><span>${esc(C.foot[0])}</span><span>${esc(C.foot[1])}</span></div></footer>`;
+document.getElementById('rd').onclick=()=>document.getElementById('paper').classList.add('open');
+const links=[...document.querySelectorAll('#vn a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+let tk=false;const upd=()=>{tk=false;let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)k=i});links.forEach((a,j)=>a.classList.toggle('on',j===k))};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();
+countUp();reveal();
+</script>
+</body>
+</html>
