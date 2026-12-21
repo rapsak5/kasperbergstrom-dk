@@ -114,27 +114,30 @@ dialog::backdrop{background:#0d1a3199}
 .m li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--y);margin-top:7px;flex:none}
 @media(max-width:1100px){.mg{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.mg{grid-template-columns:1fr}}
-/* cv */
-.cvg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px;align-items:start}
-.grp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px}
-.grp h3{display:flex;gap:10px;align-items:center;font-size:18px;padding:14px 12px 10px}
-.grp h3 .ic{color:var(--y)}
-details{border-radius:14px}
-details+details{border-top:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px}
-summary::-webkit-details-marker{display:none}
-summary:hover{background:var(--bg);border-radius:14px}
-.lg{width:44px;height:44px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;gap:2px;overflow:hidden}
-.lg img{max-width:40px;max-height:36px;object-fit:contain}
-.lg.n2 img,.lg.n3 img{max-width:13px}
-.lg .ic{color:var(--navy)}
-summary b{display:block;font-size:15px;line-height:1.25}
-summary span{display:block;font-size:13px;color:var(--mut)}
-summary em{font-style:normal;font-size:12px;font-weight:700;color:var(--navy);background:var(--ys);padding:4px 8px;border-radius:99px;white-space:nowrap}
-.body{padding:0 12px 14px 68px;font-size:14px;color:var(--mut)}
-.body ul{margin:0;padding-left:16px}.body li{margin:3px 0}
+/* cv: faner som i design C */
+.tabs{display:flex;gap:6px;margin:0 0 18px;background:var(--card);border:1px solid var(--line);padding:6px;border-radius:14px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:none;color:var(--mut);font:700 15px Arial;padding:11px 18px;border-radius:10px;cursor:pointer;display:flex;gap:8px;align-items:center;line-height:1}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.tabs button[aria-selected=true] .ic{color:var(--y)}
+.pane{display:none;position:relative;gap:10px;padding-left:28px}.pane.on{display:grid;animation:fade .4s}
+.pane::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:3px;border-radius:2px;background:linear-gradient(var(--y),var(--line))}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.row{background:var(--card);border:1px solid var(--line);border-radius:16px;position:relative}
+.row::before{content:"";position:absolute;left:-26px;top:30px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--y)}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px 1fr auto 20px;gap:14px;align-items:center;padding:14px 16px}
+.row summary::-webkit-details-marker{display:none}
+.row .lg{width:52px;height:52px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;gap:1px;overflow:hidden}
+.row .lg img{max-width:44px;max-height:40px;object-fit:contain}
+.row .lg.n2 img,.row .lg.n3 img{max-width:15px}
+.row .lg .ic{color:var(--navy);width:24px;height:24px}
+.row b{display:block;font-size:16px}.row summary span{display:block;color:var(--mut);font-size:14px}
+.row em{font-style:normal;font-size:12px;font-weight:700;color:var(--navy);background:var(--ys);padding:5px 10px;border-radius:99px;white-space:nowrap}
+.row summary>.ic{color:var(--mut);transition:transform .3s}
+.row[open] summary>.ic{transform:rotate(180deg)}
+.row .body{padding:0 16px 16px 82px;color:var(--mut);font-size:15px}
+.row ul{margin:0;padding-left:16px}.row li{margin:3px 0}
 .tools{display:flex;flex-wrap:wrap;gap:6px}.tools span{background:var(--bg);border-radius:99px;padding:4px 10px;font-size:13px}
-@media(max-width:1000px){.cvg{grid-template-columns:1fr}}
+@media(max-width:560px){.row summary{grid-template-columns:44px 1fr 20px}.row em{display:none}.row .lg{width:44px;height:44px}.row .body{padding-left:16px}.pane{padding-left:22px}.row::before{left:-21px}.pane::before{left:6px}}
 /* portefølje */
 .sites{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .site{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
@@ -212,8 +215,9 @@ document.getElementById('top').innerHTML=`
 </div></section>
 
 <section id="cv"><div class="w">
- <div class="hd"><div><div class="tag">${ico('brief')}CV</div><h2>Klik for detaljer</h2></div></div>
- <div class="cvg">${C.cv.map(g=>`<div class="grp rv"><h3>${ico(g.i)}${esc(g.g)}</h3>${g.items.map(x=>`<details><summary><span class="lg n${x.l?x.l.length:1}">${logos(x)}</span><div><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div>${x.y?`<em>${esc(x.y)}</em>`:'<i></i>'}</summary><div class="body">${x.tools?`<div class="tools">${x.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:`<ul>${x.d.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`}</div></details>`).join('')}</div>`).join('')}</div>
+ <div class="hd"><div><div class="tag">${ico('brief')}CV</div><h2>Erfaring, uddannelse og mig</h2></div></div>
+ <div class="tabs" role="tablist">${C.cv.map((g,i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-i="${i}">${ico(g.i)}${esc(g.g)}</button>`).join('')}</div>
+ ${C.cv.map((g,i)=>`<div class="pane${i===0?' on':''}" role="tabpanel">${g.items.map((x,k)=>`<details class="row"${i===0&&k===0?' open':''}><summary><span class="lg n${x.l?x.l.length:1}">${logos(x)}</span><div><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div>${x.y?`<em>${esc(x.y)}</em>`:'<i></i>'}${ico('chev')}</summary><div class="body">${x.tools?`<div class="tools">${x.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:`<ul>${x.d.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`}</div></details>`).join('')}</div>`).join('')}
 </div></section>
 
 <section id="portefolje"><div class="w">
@@ -236,6 +240,8 @@ ${[['samlet','Det hele samlet','Ansøgning, match, CV og portefølje · 5 sider'
 </div></dialog>`);
 const dlgE=document.getElementById('dlg');document.querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>dlgE.showModal());
 document.getElementById('dx').onclick=()=>dlgE.close();dlgE.addEventListener('click',e=>{if(e.target===dlgE)dlgE.close()});
+const tabs=[...document.querySelectorAll('.tabs button')],panes=[...document.querySelectorAll('.pane')];
+tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===b));panes.forEach((p,i)=>p.classList.toggle('on',i==b.dataset.i))});
 countUp();reveal();
 </script>
 </body>
