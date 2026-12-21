@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Kasper Bergstrøm · Ansøgning til Hvidovre Kommune</title>
+<style>
+@page{size:A4;margin:16mm 16mm 18mm}
+:root{--navy:#0d1a31;--y:#e3a600;--ys:#fdf4d8;--ink:#132036;--mut:#5d6878;--line:#e2e7ef;--bg:#f2f4f8}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;color:var(--ink);font:10.5pt/1.5 Arial,Helvetica,sans-serif}
+h1,h2,h3{margin:0;line-height:1.15}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.part{break-before:page}
+.part:first-of-type{break-before:auto}
+.head{display:flex;align-items:center;gap:14px;padding-bottom:8px;margin-bottom:14px;border-bottom:3px solid var(--y)}
+.head img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.head b{font-size:13pt;display:block}.head span{color:var(--mut);font-size:9pt}
+.head .pg{margin-left:auto;text-align:right;font-size:9pt;color:var(--mut)}
+.head .pg strong{display:block;color:var(--navy);font-size:12pt}
+h2{font-size:20pt;color:var(--navy);margin-bottom:12px}
+.tag{font-size:8.5pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--y);margin-bottom:4px}
+/* forside */
+.cover{display:grid;grid-template-columns:1fr 110px;gap:20px;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:18px 22px;margin-bottom:12px}
+.cover .k{color:#c9d4e8;font-size:9.5pt}.cover .k b{color:#f6d77a}
+.cover h1{font-size:19pt;margin:6px 0}
+.cover h1 em{font-style:normal;color:var(--y)}
+.cover p{color:#c9d4e8;margin:0;font-size:9.5pt}
+.cover img{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:50% 18%;box-shadow:0 0 0 3px var(--navy),0 0 0 5px var(--y)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stats div{background:var(--ys);border-radius:10px;padding:7px 10px}
+.stats b{font-size:17pt;color:var(--navy);display:block;line-height:1}
+.stats span{font-size:8.5pt;color:var(--mut)}
+/* brev */
+.letter{display:grid;grid-template-columns:1fr 150px;gap:22px}
+.letter .to{font-size:9pt;color:var(--mut);margin-bottom:10px}
+.letter{font-size:9.8pt;line-height:1.45}.letter p{margin:0 0 7px}
+.letter .note{font-size:8.5pt;color:var(--mut)}
+.facts{display:flex;flex-direction:column;gap:8px}
+.facts div{background:var(--bg);border-left:3px solid var(--y);border-radius:6px;padding:8px 10px;font-size:9pt;font-weight:700;line-height:1.35}
+.sig{display:flex;gap:10px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.sig img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.sig span{display:block;color:var(--mut);font-size:9pt}
+/* match */
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:44px 1fr;gap:12px;break-inside:avoid}
+.m .mi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--y)}
+.m:nth-child(even) .mi{background:var(--y);color:var(--navy)}
+.m .mi .ic{width:22px;height:22px}
+.m h3{font-size:10.5pt;margin-bottom:5px}
+.m ul{margin:0;padding-left:14px;font-size:9pt;color:var(--mut)}
+/* cv */
+.grp{margin-bottom:14px}
+.grp h3{break-after:avoid;display:flex;gap:8px;align-items:center;font-size:12pt;color:var(--navy);margin-bottom:8px}
+.grp h3 .ic{color:var(--y)}
+.it{display:grid;grid-template-columns:38px 1fr 90px;gap:12px;padding:8px 0;border-top:1px solid var(--line);break-inside:avoid}
+.lg{width:38px;height:38px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;gap:1px;overflow:hidden}
+.lg img{max-width:34px;max-height:30px;object-fit:contain}
+.lg.n2 img,.lg.n3 img{max-width:11px}
+.lg .ic{color:var(--navy)}
+.it b{display:block}.it .s{color:var(--mut);font-size:9pt}
+.it em{font-style:normal;font-size:8.5pt;font-weight:700;color:var(--navy);text-align:right}
+.it ul{margin:4px 0 0;padding-left:14px;font-size:9pt;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.tools span{background:var(--bg);border-radius:99px;padding:2px 8px;font-size:8.5pt}
+/* portefølje */
+.sites{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.site{border:1px solid var(--line);border-radius:10px;overflow:hidden;break-inside:avoid}
+.site img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:top;display:block}
+.site div{padding:5px 8px}.site b{font-size:9.5pt;display:block}.site span{font-size:8.5pt;color:var(--mut);display:block}
+.site i{font-style:normal;font-size:8pt;color:var(--navy)}
+.projs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.pj{background:var(--navy);color:#fff;border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center;break-inside:avoid}
+.pj .pl{width:42px;height:42px;border-radius:10px;background:#fff;display:grid;place-items:center;padding:5px;flex:none}
+.pj .pl img{max-width:100%;max-height:100%;object-fit:contain}
+.pj .pl.mk{background:var(--y);color:var(--navy);font-weight:900;font-size:8pt;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0}
+.pj b{font-size:9pt;display:block}.pj span{font-size:8pt;color:#c9d4e8;display:block}
+.ct{margin-top:10px;background:var(--y);color:var(--navy);border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;break-inside:avoid}
+.ct b{font-size:12pt}.ct span{font-size:9pt;display:block}
+.ct .w{text-align:right;font-weight:700;font-size:9.5pt}
+.letter{font-size:9.2pt;line-height:1.38}.letter p{margin:0 0 5px}.cover{padding:14px 20px}
+</style>
+</head>
+<body>
+<script>window.IMG_BASE='../../itu/img/';window.NO_UDK=true;</script>
+<script src="../../itu/js/icons.js"></script>
+<script src="../js/content.js"></script>
+<script>
+boot();
+const del=new URLSearchParams(location.search).get('del')||'alle';
+const L=C.letter;
+const head=(t)=>`<div class="head"><img src="${IMG}portraet.jpg" alt=""><div><b>${esc(C.name)}</b><span>${esc(C.contact.phone)} · ${esc(C.contact.mail)}</span></div><div class="pg"><strong>${t}</strong>${esc(C.to)}</div></div>`;
+const parts={
+ansoegning:()=>`<section class="part">${head('Ansøgning')}
+ <div class="cover"><div><div class="k">${esc(C.to)} · <b>${esc(C.job)}</b></div><h1>${esc(C.h1[0])} <em>${esc(C.h1[1])}</em> ${esc(C.h1[2])}</h1><p>${esc(C.lead)}</p></div><img src="${IMG}portraet.jpg" alt=""></div>
+ <div class="stats">${C.stats.map(s=>`<div><b>${fmt(s.n)}</b><span>${esc(s.l)}</span></div>`).join('')}</div>
+ <div class="letter"><div><div class="to">${esc(L.to)}</div>${L.p.map(p=>`<p>${esc(p)}</p>`).join('')}<p class="note">${esc(L.note)}</p>
+ <div class="sig"><img src="${IMG}portraet.jpg" alt=""><div><b>${esc(C.name)}</b><span>${esc(C.contact.phone)} · ${esc(C.contact.mail)}</span></div></div></div>
+ <div class="facts">${C.facts.map(f=>`<div>${esc(f)}</div>`).join('')}</div></div></section>`,
+match:()=>`<section class="part">${head('Match')}<div class="tag">Match</div><h2>Det I søger, og det jeg har med</h2>
+ <div class="mg">${C.match.map(m=>`<div class="m"><div class="mi">${ico(m.i)}</div><div><h3>${esc(m.t)}</h3><ul>${m.e.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div></div>`).join('')}</div></section>`,
+cv:()=>`<section class="part">${head('CV')}<div class="tag">CV</div><h2>Erfaring, uddannelse og mig</h2>
+ ${C.cv.map(g=>`<div class="grp"><h3>${ico(g.i)}${esc(g.g)}</h3>${g.items.map(x=>`<div class="it"><span class="lg n${x.l?x.l.length:1}">${logos(x)}</span><div><b>${esc(x.t)}</b><span class="s">${esc(x.s)}</span>${x.tools?`<div class="tools">${x.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:`<ul>${x.d.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`}</div><em>${esc(x.y||'')}</em></div>`).join('')}</div>`).join('')}</section>`,
+portefolje:()=>`<section class="part">${head('Portefølje')}<div class="tag">Portefølje</div><h2>Ting jeg har bygget</h2>
+ <div class="sites">${C.sites.map(s=>`<div class="site"><img src="${IMG}sites/${s.img}.jpg" alt=""><div><b>${esc(s.n)}</b><span>${esc(s.p)}</span><i>${esc(s.d)}</i></div></div>`).join('')}</div>
+ <div class="projs">${C.projects.map(p=>`<div class="pj"><span class="pl${p.logo?'':' mk'}">${p.logo?`<img src="${IMG}${p.logo}" alt="">`:`${ico(p.icon)}${esc(p.mark)}`}</span><div><b>${esc(p.n)}</b><span>${esc(p.p)}${p.d?' '+esc(p.d):''}</span></div></div>`).join('')}</div>
+ <div class="ct"><div><b>${esc(C.contact.h)}</b><span>${esc(C.contact.p)}</span></div><div class="w">${esc(C.contact.phone)}<br>${esc(C.contact.mail)}<br>${esc(C.contact.web)}</div></div></section>`
+};
+const order=['ansoegning','match','cv','portefolje'];
+document.body.insertAdjacentHTML('beforeend',(del==='alle'?order:[del]).map(k=>parts[k]()).join(''));
+</script>
+</body>
+</html>
