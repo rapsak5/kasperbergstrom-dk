@@ -2,344 +2,241 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kasper Bergstrøm · ITU</title>
-<meta name="claude:search" content="Personlig ansøgningsside til en stilling som pædagogisk konsulent. Siden samler en ansøgning, et interaktivt CV med sammenfoldelige sektioner, et match mellem stillingens krav og ansøgerens erfaring, og en portefølje af hjemmesider og projekter. Mørkeblå og mørk gul, med portrætfoto, ligesom et personligt website eller online CV.">
 <style>
-:root{color-scheme:light dark;--navy:#0d1a31;--navy2:#162a4d;--y:#e3a600;--y2:#f2c443;--bg:light-dark(#f4f6f9,#0a1428);--card:light-dark(#ffffff,#13223f);--ink:light-dark(#152033,#e8edf6);--mut:light-dark(#5d6878,#a4b1c6);--line:light-dark(#e2e7ef,#22365b);--soft:light-dark(#eef2f8,#1a2d52)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--navy:#0d1a31;--navy2:#1b3157;--y:#e3a600;--y2:#f6d77a;--ys:#fdf4d8;--bg:#f2f4f8;--card:#fff;--ink:#132036;--mut:#5d6878;--line:#e2e7ef;--r:22px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;padding-bottom:80px}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.015em}
 a{color:inherit}
-.w{max-width:1180px;margin:0 auto;padding:0 20px}
-.ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-section{padding:88px 0}
-.kick{color:var(--y);font-weight:600;font-size:15px;margin-bottom:10px;display:flex;gap:8px;align-items:center}
-h2{font-size:clamp(30px,4.4vw,46px);max-width:20ch}
-.lead{color:var(--mut);font-size:18px;max-width:60ch;margin:14px 0 0}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.ic{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.w{max-width:1200px;margin:0 auto;padding:0 18px}
+section{padding:56px 0}
+.hd{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.hd h2{font-size:clamp(26px,3.6vw,38px)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--y);margin-bottom:8px}
+/* sidepanel fra C */
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;background:var(--navy);color:#fff;padding:28px 18px;display:flex;flex-direction:column;gap:22px;overflow-y:auto}
+.who{display:flex;flex-direction:column;gap:12px}
+.who img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 18%;box-shadow:0 0 0 3px var(--navy),0 0 0 5px var(--y)}
+.who b{font-size:19px}.who span{color:#a4b1c6;font-size:13px;line-height:1.4;display:block;margin-top:2px}
+.vn{display:flex;flex-direction:column;gap:2px}
+.vn a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;text-decoration:none;color:#a4b1c6;font-weight:700;font-size:15px;line-height:1}
+.vn a .ic{width:20px;height:20px}
+.vn a:hover{background:#ffffff12;color:#fff}
+.vn a.on{background:var(--y);color:var(--navy)}
+.sc{margin-top:auto;display:grid;gap:4px;font-size:13px}
+.sc a{display:flex;gap:10px;align-items:center;text-decoration:none;color:#a4b1c6;padding:4px 0}
+.sc a:hover{color:var(--y2)}
+@media(max-width:960px){
+ .shell{grid-template-columns:1fr}
+ aside{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;padding:10px 16px;gap:12px;overflow:visible}
+ .who{flex-direction:row;align-items:center;gap:10px}.who img{width:40px;height:40px;box-shadow:0 0 0 2px var(--y)}.who b{font-size:16px}.who span,.sc{display:none}
+ .vn{position:fixed;left:10px;right:10px;bottom:74px;flex-direction:row;background:var(--navy);border-radius:16px;padding:5px;box-shadow:0 10px 30px #0006;z-index:40}
+ .vn a{flex:1;flex-direction:column;gap:4px;padding:8px 2px;font-size:11px;justify-content:center}
+ body{padding-bottom:150px}
+}
+/* pdf */
+.pdfb{display:flex;align-items:center;gap:10px;width:100%;border:1px solid #ffffff30;background:none;color:#fff;font:700 14px Arial;padding:11px 12px;border-radius:12px;cursor:pointer}
+.pdfb:hover{background:var(--y);color:var(--navy);border-color:var(--y)}
+.btn.pd{background:#ffffff14;color:#fff;border:0;font:700 15px Arial;cursor:pointer}
+dialog{border:0;border-radius:22px;padding:0;width:min(440px,92vw);box-shadow:0 30px 80px #0d1a3166;color:var(--ink)}
+dialog::backdrop{background:#0d1a3199}
+.dl{padding:26px}
+.dl h3{font-size:22px;margin-bottom:4px}.dl p{color:var(--mut);margin:0 0 18px;font-size:15px}
+.dl a{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;text-decoration:none;border:1px solid var(--line);margin-top:8px}
+.dl a:hover{border-color:var(--y);background:var(--ys)}
+.dl a .ic{width:22px;height:22px;color:var(--navy)}
+.dl a b{display:block}.dl a span{color:var(--mut);font-size:13px}
+.dl a.all{background:var(--navy);color:#fff;border-color:var(--navy)}.dl a.all .ic{color:var(--y)}.dl a.all span{color:#c9d4e8}
+.dl a.all:hover{background:var(--navy2)}
+.dl .x{float:right;border:0;background:var(--bg);width:36px;height:36px;border-radius:50%;cursor:pointer;font:700 18px Arial;color:var(--ink)}
+@media(max-width:960px){.pdfb{width:auto;margin-left:auto;padding:9px 12px}.pdfb span{display:none}}
+/* bento hero */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(120px,auto);gap:14px;padding-top:24px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative;overflow:hidden}
+.t.intro{grid-column:span 3;grid-row:span 2;background:var(--navy);color:#fff;border:0;padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.intro .k{color:#c9d4e8;font-size:14px}.intro .k b{color:var(--y2)}
+.intro h1{font-size:clamp(34px,5.4vw,64px);max-width:15ch}
+.intro h1 em{font-style:normal;color:var(--y)}
+.intro h1{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+@media(max-width:520px){.intro h1{font-size:27px}}
+.intro p{color:#c9d4e8;font-size:18px;max-width:58ch;margin:0}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:99px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.y{background:var(--y);color:var(--navy)}.btn.o{border:2px solid #ffffff40;color:#fff}
+.t.pic{grid-row:span 2;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:36px 24px}
+.circ{position:relative;width:min(100%,260px);aspect-ratio:1}
+.circ img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 18%;position:relative;z-index:1;display:block}
+.circ::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:3px solid var(--y);border-right-color:transparent;border-bottom-color:transparent;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pic .bdg{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.3;text-align:left}
+.pic .bdg .ic{color:var(--y);width:26px;height:26px}
+.t.st{display:flex;flex-direction:column;justify-content:center}
+.st b{font-size:clamp(34px,4vw,48px);line-height:1;color:var(--navy)}
+.st span{color:var(--mut);font-size:14px;margin-top:6px}
+.st:nth-child(odd of .st){background:var(--ys);border-color:#f2e2ad}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.t.intro{grid-column:span 2;grid-row:auto}.t.pic{grid-column:span 2;grid-row:auto;min-height:0;aspect-ratio:4/3}}
+/* ansøgning */
+.app{display:grid;grid-template-columns:320px 1fr;gap:14px}
+.facts{display:grid;gap:10px;align-content:start}
+.fa{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:flex-start;font-weight:700;font-size:15px;line-height:1.35}
+.fa .ic{color:#fff;background:var(--y);border-radius:50%;padding:5px;width:28px;height:28px}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,4vw,46px);font-size:17px}
+.paper .to{font-size:13px;color:var(--mut);margin-bottom:18px}
+.paper p{margin:0 0 14px;max-width:66ch}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s}
+.more>div{overflow:hidden}
+.paper.open .more{grid-template-rows:1fr}
+.rd{border:0;background:var(--ys);color:var(--navy);font:700 15px Arial;padding:12px 18px;border-radius:99px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.paper.open .rd{display:none}
+.note{font-size:13px;color:var(--mut)}
+.sig{display:flex;gap:12px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.sig img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.sig span{display:block;color:var(--mut);font-size:14px}
+@media(max-width:860px){.app{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.facts{grid-template-columns:1fr}}
+/* match */
+#match{background:#fff;border-block:1px solid var(--line);margin:30px 0}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.m{background:var(--bg);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s}
+.m:hover{transform:translateY(-3px);box-shadow:0 14px 34px #0d1a3114}
+.m .mi{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--y)}
+.m:nth-child(even) .mi{background:var(--y);color:var(--navy)}
+.m .mi .ic{width:34px;height:34px;stroke-width:1.7}
+.m h3{font-size:17px;line-height:1.25}
+.m ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.m li{font-size:14px;color:var(--mut);display:flex;gap:8px;line-height:1.35}
+.m li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--y);margin-top:7px;flex:none}
+@media(max-width:1100px){.mg{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.mg{grid-template-columns:1fr}}
+/* cv */
+.cvg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px;align-items:start}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.grp h3{display:flex;gap:10px;align-items:center;font-size:18px;padding:14px 12px 10px}
+.grp h3 .ic{color:var(--y)}
+details{border-radius:14px}
+details+details{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--bg);border-radius:14px}
+.lg{width:44px;height:44px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;gap:2px;overflow:hidden}
+.lg img{max-width:40px;max-height:36px;object-fit:contain}
+.lg.n2 img,.lg.n3 img{max-width:13px}
+.lg .ic{color:var(--navy)}
+summary b{display:block;font-size:15px;line-height:1.25}
+summary span{display:block;font-size:13px;color:var(--mut)}
+summary em{font-style:normal;font-size:12px;font-weight:700;color:var(--navy);background:var(--ys);padding:4px 8px;border-radius:99px;white-space:nowrap}
+.body{padding:0 12px 14px 68px;font-size:14px;color:var(--mut)}
+.body ul{margin:0;padding-left:16px}.body li{margin:3px 0}
+.tools{display:flex;flex-wrap:wrap;gap:6px}.tools span{background:var(--bg);border-radius:99px;padding:4px 10px;font-size:13px}
+@media(max-width:1000px){.cvg{grid-template-columns:1fr}}
+/* portefølje */
+.sites{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.site{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.site:hover{transform:translateY(-3px);box-shadow:0 14px 34px #0d1a3114}
+.site .sh{aspect-ratio:16/9;overflow:hidden;background:var(--bg)}
+.site .sh img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s}
+.site:hover .sh img{transform:scale(1.04)}
+.site .tx{padding:16px 18px}
+.site h3{font-size:16px}.site p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.projs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.pj{background:var(--navy);color:#fff;border-radius:var(--r);padding:20px;display:flex;gap:14px;align-items:center;text-decoration:none}
+.pj .pl{width:64px;height:64px;border-radius:16px;background:#fff;display:grid;place-items:center;flex:none;padding:8px}
+.pj .pl img{max-width:100%;max-height:100%;object-fit:contain}
+.pj .pl.mk{background:var(--y);color:var(--navy);font-weight:900;font-size:13px;letter-spacing:.04em;flex-direction:column;gap:2px}
+.pj .pl.mk .ic{width:22px;height:22px}
+.pj b{display:block}.pj span{color:#c9d4e8;font-size:14px;line-height:1.35;display:block}
+.pj .u{color:var(--y2);font-size:13px;margin-top:4px;display:inline-flex;gap:4px;align-items:center}
+@media(max-width:900px){.sites{grid-template-columns:1fr 1fr}.projs{grid-template-columns:1fr}}
+@media(max-width:520px){.sites{grid-template-columns:1fr}}
+/* kontakt */
+.ct{background:var(--y);border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;color:var(--navy)}
+.ct h2{font-size:clamp(30px,4vw,46px)}
+.ct p{margin:10px 0 0;font-size:17px}
+.ways{display:grid;gap:10px}
+.way{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:16px 18px;text-decoration:none;font-weight:700}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+footer{padding:28px 0;color:var(--mut);font-size:13px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="shell">
+<aside id="side"></aside>
 
-<style>
-nav{position:sticky;top:0;z-index:20;background:var(--navy);box-shadow:0 1px 0 #ffffff14;color:#fff}
-nav .w{display:flex;align-items:center;gap:18px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 17px Arial,Helvetica,sans-serif;white-space:nowrap}
-.brand img{width:36px;height:36px;flex:none;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--y)}
-.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.links a{flex:none;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px;line-height:1;padding:10px 14px;border-radius:99px;color:#c9d4e8;white-space:nowrap}
-.links a:hover,.links a.on{color:var(--navy);background:var(--y)}
-@media(max-width:720px){.brand span{display:none}nav .w{gap:10px}.links{gap:2px}.links a{font-size:14px;padding:9px 11px}}
-</style>
-<nav><div class="w">
-<a class="brand" href="#top"><img src="img/portraet.jpg" alt=""><span>Kasper Bergstrøm</span></a>
-<div class="links">
-<a href="#ansoegning">Ansøgning</a><a href="#match">Match</a><a href="#cv">CV</a><a href="#portefolje">Portefølje</a><a href="#kontakt">Kontakt</a>
-</div></div></nav>
-
-<style>
-.hero{background:var(--navy);color:#fff;padding:0;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,#ffffff14 1px,transparent 0) 0 0/26px 26px}
-.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;min-height:600px;padding-top:40px}
-.tagline{display:inline-flex;gap:8px;align-items:center;background:#ffffff12;border:1px solid #ffffff22;border-radius:99px;padding:7px 14px;font-size:14px;color:#dbe4f3}
-.tagline b{color:var(--y2);font-weight:600}
-.hero h1{font-size:clamp(36px,5.4vw,60px);margin:22px 0 18px;letter-spacing:-.02em}
-.hero h1 em{font-style:normal;color:var(--y2)}
-.hero p{color:#c3cfe3;font-size:18px;max-width:52ch;margin:0}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;text-decoration:none;border:2px solid var(--y);transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn.p{background:var(--y);color:var(--navy)}
-.btn.g{color:#fff;border-color:#ffffff44}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:44px 0 48px}
-.stat{border-left:3px solid var(--y);padding:2px 0 2px 14px}
-.stat b{display:block;font:800 clamp(26px,3.4vw,38px) Arial,Helvetica,sans-serif;color:#fff}
-.stat span{font-size:14px;color:#a9b8d1;line-height:1.3;display:block}
-.photo{position:relative;align-self:end;height:100%;display:flex;align-items:flex-end;justify-content:center}
-.photo::before{content:"";position:absolute;width:88%;aspect-ratio:1;border-radius:50%;background:var(--y);bottom:12%;opacity:.95}
-.photo img{position:relative;width:min(100%,420px);display:block;border-radius:28px 28px 0 0;box-shadow:0 30px 60px #0007}
-.badge{position:absolute;left:0;bottom:22%;background:#fff;color:var(--navy);border-radius:16px;padding:12px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px #0005;font-size:14px;line-height:1.3;max-width:230px}
-.badge .ic{color:var(--y);width:28px;height:28px}
-@media(max-width:860px){.hero .w{grid-template-columns:1fr;min-height:0}.photo{max-width:360px;margin:0 auto}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<header class="hero" id="top"><div class="w">
-<div>
-<div class="tagline">Ansøgning til IT-Universitetet · <b>Pædagogisk konsulent, Learning Support</b></div>
-<h1>Universitetspædagogik først. <em>Teknologi og AI</em> som redskab.</h1>
-<p>Jeg har været pædagogisk konsulent på KU og SDU i otte år. Jeg har undervist på pædagogikum, vejledt undervisere og lært mere end 3.500 mennesker at bruge AI i deres arbejde. Det vil jeg gerne gøre for ITU's undervisere.</p>
-<div class="btns"><a class="btn p" href="#ansoegning">Læs ansøgningen</a><a class="btn g" href="#cv">Se CV</a></div>
-<div class="stats">
-<div class="stat"><b data-n="8">8</b><span>år med universitets­pædagogik</span></div>
-<div class="stat"><b data-n="79">79</b><span>AI-workshops og webinarer</span></div>
-<div class="stat"><b data-n="3593" data-f>3.593</b><span>deltagere</span></div>
-<div class="stat"><b data-n="6">6</b><span>universiteter som kunder, ITU inklusive</span></div>
+<main id="top"></main>
 </div>
-</div>
-<div class="photo"><img src="img/portraet.jpg" alt="Portræt af Kasper Bergstrøm"><div class="badge"><svg class="ic"><use href="#i-cap"/></svg><span><b>Pædagogisk konsulent</b><br>KU og SDU siden 2018</span></div></div>
-</div></header>
-
-
-<style>
-.letter{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:56px;align-items:start}
-.side{position:sticky;top:96px}
-.side .fact{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
-.side .fact .ic{color:var(--y);margin-top:3px}
-.paper{background:var(--card);border-radius:24px;padding:clamp(24px,5vw,56px);box-shadow:0 1px 0 var(--line),0 20px 50px #0a14280f;font-size:17px;max-width:72ch}
-.paper p{margin:0 0 1.05em}
-.paper .to{color:var(--mut);font-size:15px;margin-bottom:24px}
-.sig{display:flex;gap:14px;align-items:center;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
-.sig img{width:60px;height:60px;flex:none;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 15%}
-.sig b{font:800 20px Arial,Helvetica,sans-serif;display:block}
-.sig span{color:var(--mut);font-size:14px}
-@media(max-width:860px){.letter{grid-template-columns:1fr;gap:28px}.side{position:static}}
-</style>
-<section id="ansoegning"><div class="w letter">
-<aside class="side">
-<div class="kick"><svg class="ic"><use href="#i-mail"/></svg>Ansøgning</div>
-<h2 style="font-size:34px">Vi kender hinanden. Her er resten.</h2>
-<div style="margin-top:22px">
-<div class="fact"><svg class="ic"><use href="#i-check"/></svg><span>Pædagogisk konsulent på KU og SDU siden 2018</span></div>
-<div class="fact"><svg class="ic"><use href="#i-check"/></svg><span>Har koordineret og undervist på universitetspædagogikum</span></div>
-<div class="fact"><svg class="ic"><use href="#i-check"/></svg><span>Underviser undervisere i AI, på dansk og engelsk</span></div>
-<div class="fact"><svg class="ic"><use href="#i-check"/></svg><span>Har holdt oplæg for ITU's administration</span></div>
-</div>
-</aside>
-<article class="paper">
-<div class="to">Til Learning Support og ansættelsesudvalget, IT-Universitetet</div>
-<p>Kære Learning Support</p>
-<p>Vi kender jo lidt til hinanden og mødtes sidst i Malmø. Så jeg går direkte til sagen.</p>
-<p>Jeg har været pædagogisk konsulent på KU siden 2020, i Læringsenheden på SCIENCE, og før det på SDU. På SDU koordinerede og underviste jeg på universitetspædagogikum med 40 til 60 deltagere og udviklede instruktorpædagogikum. På KU vejleder jeg undervisere og underviser instruktorer.</p>
-<p>Derfor søger jeg stillingen i Learning Support. Den samler det, jeg har arbejdet med i otte år: universitetspædagogik, læringsteknologi og kompetenceudvikling af undervisere.</p>
-<p>Men den største grund er nærheden. ITU har en størrelse, hvor man kan lære de enkelte forskningsgrupper og undervisere at kende og forstå, hvad der skaber værdi lige for dem. Det savner jeg. På et stort universitet som KU er der mange led og processer mellem mig og den enkelte underviser, og det kan være svært at se, hvor arbejdet gør en forskel. Jeg vil gerne tættere på en flok undervisere og have en klar fornemmelse af, at det, jeg laver, hjælper dem og organisationen.</p>
-<p>AI fylder meget i mit arbejde. Jeg har været med i de fleste af KU's AI-processer, blandt andet CRAFT om AI i undervisningen, og har holdt 79 workshops og webinarer for 3.593 deltagere, også hos jer. Min tilgang er lavpraktisk: deltagerne arbejder med egne opgaver og går hjem med noget, de kan bruge mandag morgen.</p>
-<p>Systemer er jeg tryg ved. Jeg er superbruger i Absalon (Canvas), har været med til at implementere et nyt LMS på DTU og har bygget onlinekurser i Articulate Rise til University of Glasgow.</p>
-<p>Jeg vil rigtig gerne være en del af jeres team. Resten kan du se her på siden.</p>
-<p>Jeg glæder mig til at fortsætte snakken.</p>
-<p style="font-size:14px;color:var(--mut)">Denne ansøgning er (selvfølgelig) udarbejdet med AI som sparringspartner til idéudvikling og korrekturlæsning.</p>
-<div class="sig"><img src="img/portraet.jpg" alt=""><div><b>Kasper Bergstrøm</b><span>+45 24 42 54 25 · kasper@ai-workshop.dk</span></div></div>
-</article>
-</div></section>
-
-<style>
-#match{background:var(--card)}
-.reqs{display:flex;flex-direction:column;gap:10px;margin-top:36px;max-width:860px}
-.rq{border:1px solid var(--line);border-radius:16px;transition:background .25s,border-color .25s,color .25s}
-.req{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:14px;align-items:center;padding:16px 18px;font-weight:600;min-height:56px;border-radius:16px}
-.req .ic{color:var(--mut);transition:color .25s,transform .3s}
-.req .ic.cv{margin-left:auto}
-.rq:not(.on):hover{background:var(--soft)}
-.req:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.rq.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.rq.on .req .ic{color:var(--y2)}
-.rq.on .req .ic.cv{transform:rotate(180deg)}
-.exp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
-.rq.on .exp{grid-template-rows:1fr}
-.exp>div{overflow:hidden}
-.exp .in{padding:0 18px 18px 56px}
-.exp h3{font-size:20px;margin:0 0 12px;color:var(--y2)}
-.exp ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.exp li{display:flex;gap:10px;background:#ffffff12;border-radius:12px;padding:11px 14px;font-size:15px}
-.exp li .ic{color:var(--y2);margin-top:2px}
-@media(max-width:600px){.exp .in{padding:0 14px 16px}}
-</style>
-<section id="match"><div class="w">
-<div class="kick"><svg class="ic"><use href="#i-target"/></svg>Match</div>
-<h2>Det I søger, og det jeg har med</h2>
-<p class="lead">Klik på et krav fra jeres opslag og se, hvor jeg har erfaringen fra.</p>
-<div class="reqs" id="reqs"></div>
-</div></section>
-
-<style>
-.cvtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
-.tgl{display:flex;gap:8px}
-.tgl button{font:600 14px Arial,Helvetica,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.tgl button:hover{border-color:var(--y)}
-.cvgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:36px}
-.grp{background:var(--card);border-radius:22px;padding:26px 24px 12px}
-.grp>h3{display:flex;gap:10px;align-items:center;font-size:20px;margin-bottom:10px}
-.grp>h3 .ic{color:var(--y);width:26px;height:26px}
-details{border-top:1px solid var(--line)}
-.lg{width:88px;height:54px;background:#fff;border-radius:10px;border:1px solid #e2e7ef;display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 8px}
-.lg img{display:block;max-height:100%;max-width:100%;min-width:0;width:auto;object-fit:contain}
-.lg.n2 img,.lg.n3 img{max-width:calc((100% - 12px)/3)}
-.lg.none{visibility:hidden}
-.lg.icn{background:var(--soft);border-color:transparent;color:var(--y)}
-summary .lg.icn .ic,details[open] summary .lg.icn .ic{width:26px;height:26px;color:var(--y);transform:none}
-@media(max-width:520px){.lg{width:64px;height:44px}}
-.nol summary{grid-template-columns:minmax(0,1fr) auto auto}
-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:16px 4px;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary:focus-visible{outline:3px solid var(--y);outline-offset:2px;border-radius:8px}
-summary b{font-family:Arial,Helvetica,sans-serif;font-size:17px;display:block}
-summary span{color:var(--mut);font-size:14px}
-summary em{font-style:normal;font-size:13px;font-weight:600;background:var(--soft);padding:4px 10px;border-radius:99px;white-space:nowrap}
-summary .ic{transition:transform .2s;color:var(--mut)}
-details[open] summary .ic{transform:rotate(180deg);color:var(--y)}
-.body{padding:0 4px 18px;font-size:15px}
-.body ul{margin:0;padding-left:20px}
-.body li{margin:4px 0}
-.body p{margin:0 0 8px;color:var(--mut)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 18px}
-.tools span{font-size:14px;padding:6px 12px;border-radius:99px;background:var(--soft)}
-.grp:first-child{grid-column:1/-1}
-@media(max-width:860px){.cvgrid{grid-template-columns:1fr}}
-</style>
-<section id="cv"><div class="w">
-<div class="cvtop"><div><div class="kick"><svg class="ic"><use href="#i-brief"/></svg>CV</div><h2>Overskrifterne først. Detaljerne når du vil.</h2></div>
-<div class="tgl"><button type="button" id="openAll">Fold alt ud</button><button type="button" id="closeAll">Fold sammen</button></div></div>
-<div class="cvgrid" id="cvgrid"></div>
-</div></section>
-
-<style>
-#portefolje{background:var(--navy);color:#fff}
-#portefolje .lead{color:#b5c3da}
-.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;margin-top:36px}
-.site{background:var(--navy2);border-radius:18px;overflow:hidden;text-decoration:none;color:#fff;display:flex;flex-direction:column;border:1px solid #ffffff14;transition:border-color .15s}
-.site:hover{border-color:var(--y)}
-.shot{position:relative;aspect-ratio:16/9;background:#0a1428}
-.shot>img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.logo{position:absolute;left:16px;bottom:-22px;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 6px 18px #0006;display:flex;align-items:center;height:48px;max-width:70%}
-.logo img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
-.txt{padding:36px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.txt h3{font-size:20px}
-.txt p{margin:0;color:#b5c3da;font-size:15px;flex:1}
-.url{font-size:14px;color:var(--y2);display:flex;gap:6px;align-items:center}
-.projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
-.proj{border:1px solid #ffffff24;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;font-size:15px}
-.proj span{color:#b5c3da}
-.proj .pl{height:40px;width:auto;max-width:160px;align-self:flex-start;background:#fff;border-radius:8px;padding:5px 8px;margin-bottom:8px;box-sizing:content-box;object-fit:contain}
-@media(max-width:400px){.sites{grid-template-columns:1fr}}
-</style>
-<section id="portefolje"><div class="w">
-<div class="kick"><svg class="ic"><use href="#i-layers"/></svg>Portefølje</div>
-<h2>Ting jeg har bygget</h2>
-<p class="lead">Mine firmaer, værktøjer og sites. De fleste er bygget sammen med AI. Jeg bruger selv det, jeg underviser i.</p>
-<div class="sites">
-<a class="site" href="https://universitetspædagogik.dk"><div class="shot"><img src="img/sites/univ.jpg" alt="Forsiden af universitetspædagogik.dk" loading="lazy"><span class="logo"><img src="img/sites/univ-logo.png" alt="universitetspædagogik.dk logo"></span></div><div class="txt"><h3>universitetspædagogik.dk</h3><p>Videnssite om universitetspædagogik og AI: alignment, eksamen, AI-erklæring og forbehold.</p><span class="url">universitetspædagogik.dk <svg class="ic"><use href="#i-ext"/></svg></span></div></a>
-<a class="site" href="https://pixellearning.dk"><div class="shot"><img src="img/sites/pixellearning.jpg" alt="Forsiden af PixelLearning" loading="lazy"><span class="logo"><img src="img/sites/pixellearning-logo.png" alt="PixelLearning logo"></span></div><div class="txt"><h3>PixelLearning</h3><p>Små læringsspil til mobilen for børn og virksomheder. Kører i browseren uden app og login.</p><span class="url">pixellearning.dk <svg class="ic"><use href="#i-ext"/></svg></span></div></a>
-<a class="site" href="https://ai-workshop.dk"><div class="shot"><img src="img/sites/aiworkshop.jpg" alt="Forsiden af AI Workshop" loading="lazy"><span class="logo"><img src="img/sites/aiworkshop-logo.png" alt="AI Workshop logo"></span></div><div class="txt"><h3>AI Workshop</h3><p>Mit firma. Hands-on workshops om generativ AI for medarbejdere, ledere og undervisere.</p><span class="url">ai-workshop.dk <svg class="ic"><use href="#i-ext"/></svg></span></div></a>
-<a class="site" href="https://roundqr.dk"><div class="shot"><img src="img/sites/roundqr.jpg" alt="Forsiden af Round QR" loading="lazy"><span class="logo"><img src="img/sites/roundqr-logo.png" alt="Round QR logo"></span></div><div class="txt"><h3>Round QR</h3><p>Gratis QR-kodegenerator til runde og firkantede koder. Bygget med AI og delt med alle.</p><span class="url">roundqr.dk <svg class="ic"><use href="#i-ext"/></svg></span></div></a>
-<a class="site" href="https://plejer.dk"><div class="shot"><img src="img/sites/plejer.jpg" alt="Forsiden af Plejer" loading="lazy"><span class="logo"><img src="img/sites/plejer-logo.png" alt="Plejer logo"></span></div><div class="txt"><h3>Plejer</h3><p>NFC-mærker og en app, der husker hjemmets faste opgaver for hele husstanden.</p><span class="url">plejer.dk <svg class="ic"><use href="#i-ext"/></svg></span></div></a>
-<a class="site" href="https://stemplerind.dk"><div class="shot"><img src="img/sites/stemplerind.jpg" alt="Forsiden af StemplerInd" loading="lazy"><span class="logo"><img src="img/sites/stemplerind-logo.png" alt="StemplerInd logo"></span></div><div class="txt"><h3>StemplerInd</h3><p>Tidsregistrering med NFC-klistermærker. Stempl ind og ud ved døren.</p><span class="url">stemplerind.dk <svg class="ic"><use href="#i-ext"/></svg></span></div></a>
-<a class="site" href="https://pharmaconsulting.ai"><div class="shot"><img src="img/sites/pharma.jpg" alt="Forsiden af PharmaConsulting.ai" loading="lazy"><span class="logo"><img src="img/sites/pharma-logo.png" alt="PharmaConsulting.ai logo"></span></div><div class="txt"><h3>PharmaConsulting.ai</h3><p>AI-rådgivning, coaching og workshops for pharma og life science.</p><span class="url">pharmaconsulting.ai <svg class="ic"><use href="#i-ext"/></svg></span></div></a>
-<a class="site" href="https://berg-streaming.dk"><div class="shot"><img src="img/sites/berg.jpg" alt="Forsiden af Berg-Streaming" loading="lazy"><span class="logo"><img src="img/sites/berg-logo.png" alt="Berg-Streaming logo"></span></div><div class="txt"><h3>Berg-Streaming</h3><p>Video, podcast og livestreaming. Mit første firma.</p><span class="url">berg-streaming.dk <svg class="ic"><use href="#i-ext"/></svg></span></div></a>
-<a class="site" href="https://forlagetuldahl.dk"><div class="shot"><img src="img/sites/uldahl.jpg" alt="Forsiden af Forlaget Uldahl" loading="lazy"><span class="logo"><img src="img/sites/uldahl-logo.png" alt="Forlaget Uldahl logo"></span></div><div class="txt"><h3>Forlaget Uldahl</h3><p>Et nyt dansk forlag med bøger om naturen og livet i den.</p><span class="url">forlagetuldahl.dk <svg class="ic"><use href="#i-ext"/></svg></span></div></a>
-</div>
-<div class="projs"><div class="proj"><img class="pl" src="img/org/ku.png" alt="Københavns Universitet"><b>AI på KU</b><span>Med i de fleste af KU's AI-processer, blandt andet CRAFT om AI i undervisningen.</span></div><div class="proj"><img class="pl" src="img/org/glasgow.png" alt="University of Glasgow"><b>Rise-kursus for University of Glasgow</b><span>Onlinekursus i Articulate Rise med opfølgende webinar.</span></div><div class="proj"><b>Vidensassistent for ADHD-foreningen</b><span>Kravspecifikation til en AI-chatbot bygget på foreningens egen viden.</span></div></div>
-</div></section>
-
-
-<style>
-#kontakt{background:var(--y);color:var(--navy);padding:72px 0}
-.ct{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
-.ct h2{max-width:16ch}
-.ways{display:grid;gap:12px}
-.way{display:flex;gap:12px;align-items:center;background:#ffffffcc;border-radius:16px;padding:14px 20px;text-decoration:none;font-weight:600;min-height:48px}
-.way .ic{color:var(--navy)}
-footer{background:var(--navy);color:#8fa1bf;font-size:14px;padding:24px 0}
-footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-@media(max-width:760px){.ct{grid-template-columns:1fr}}
-</style>
-<section id="kontakt"><div class="w ct">
-<div><h2>Lad os fortsætte snakken.</h2><p style="margin:14px 0 0;font-size:18px;max-width:48ch">Jeg kan stille til samtale i uge 1, 2 og 3 og kan tiltræde senest 1. marts 2027.</p></div>
-<div class="ways">
-<a class="way" href="tel:+4524425425"><svg class="ic"><use href="#i-phone"/></svg>+45 24 42 54 25</a>
-<a class="way" href="mailto:kasper@ai-workshop.dk"><svg class="ic"><use href="#i-mail"/></svg>kasper@ai-workshop.dk</a>
-<a class="way" href="https://ai-workshop.dk"><svg class="ic"><use href="#i-globe"/></svg>ai-workshop.dk</a>
-</div>
-</div></section>
-<footer><div class="w"><span>Kasper Bergstrøm · Amager, København</span><span>Lavet til IT-Universitetet, december 2026</span></div></footer>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
-<symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
-<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/><path d="M19 3v4M17 5h4"/></symbol>
-<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9"/></symbol>
-<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2ZM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z"/></symbol>
-<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
-<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-<symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
-<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
-<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7ZM2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
-<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></symbol>
-<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
-<symbol id="i-video" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
-<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></symbol>
-<symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a5 5 0 0 0-7-7l-10 10a5 5 0 0 0 7 7ZM8.5 8.5l7 7"/></symbol>
-<symbol id="i-mount" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2Z"/></symbol>
-<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
-<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
-<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></symbol>
-<symbol id="i-ear" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
-<symbol id="i-lang" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></symbol>
-<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
-</svg>
-
+<script>window.IMG_BASE='img/';window.NO_UDK=true;</script>
+<script src="js/icons.js"></script>
+<script src="js/content.js"></script>
 <script>
-{
-const ico=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+boot();
+const NAV=[['top','Start','spark'],['ansoegning','Ansøgning','mail'],['match','Match','target'],['cv','CV','brief'],['portefolje','Portefølje','layers'],['kontakt','Kontakt','phone']];
+document.getElementById('side').innerHTML=`<div class="who"><img src="${IMG}portraet.jpg" alt=""><div><b>${esc(C.name)}</b><span>${esc(C.badge[0])}<br>${esc(C.badge[1])}</span></div></div>
+<nav class="vn" id="vn">${NAV.map(n=>`<a href="#${n[0]}">${ico(n[2])}<span>${n[1]}</span></a>`).join('')}</nav>
+<button class="pdfb" type="button" data-pdf>${ico('doc')}<span>Hent som PDF</span></button>
+<div class="sc"><a href="tel:${C.contact.tel}">${ico('phone')}${esc(C.contact.phone)}</a><a href="mailto:${C.contact.mail}">${ico('mail')}${esc(C.contact.mail)}</a></div>`;
+const L=C.letter;
+document.getElementById('top').innerHTML=`
+<div class="w"><div class="bento">
+ <div class="t intro rv"><div class="k">${esc(C.to)} · <b>${esc(C.job)}</b></div>
+  <h1>${esc(C.h1[0])} <em>${esc(C.h1[1])}</em> ${esc(C.h1[2])}</h1>
+  <p>${esc(C.lead)}</p>
+  <div class="btns"><a class="btn y" href="#ansoegning">Læs ansøgningen ${ico('chev')}</a><a class="btn o" href="#cv">Se CV</a><button class="btn pd" type="button" data-pdf>${ico('doc')}Hent som PDF</button></div></div>
+ <div class="t pic rv"><div class="circ"><img src="${IMG}portraet.jpg" alt="Portræt af Kasper Bergstrøm"></div><div class="bdg">${ico('cap')}<span><b>${esc(C.badge[0])}</b><br>${esc(C.badge[1])}</span></div></div>
+ ${C.stats.map(s=>`<div class="t st rv"><b data-n="${s.n}">${fmt(s.n)}</b><span>${esc(s.l)}</span></div>`).join('')}
+</div></div>
 
-const REQ=[
-{t:'Erfaring med kompetenceudvikling og kursusplanlægning',i:'users',lvl:5,h:'Planlagt og holdt forløb for undervisere i otte år',e:['Koordinator og underviser på universitetspædagogikum på SDU','Udviklede og holdt instruktorpædagogikum','79 AI-workshops og webinarer for 3.593 deltagere','Kompetenceudvikling i AI for både VIP og TAP på KU']},
-{t:'Erfaring med forskellige systemer',i:'monitor',lvl:5,h:'LMS, video, AI og alt det imellem',e:['Superbruger i Absalon (Canvas), MS365 og Zoom','Speciale om implementering af et nyt LMS på DTU','LMS-design for University of Jordan','Onlinekurser i Articulate Rise til University of Glasgow','Streaming og hybrid undervisning på KU']},
-{t:'Hvordan studerende lærer med AI',i:'spark',lvl:5,h:'AI i undervisningen er mit hovedspor lige nu',e:['Med i de fleste af KU\u2019s AI-processer, blandt andet CRAFT','Workshops for undervisere på KU, DTU, RUC og AU, og oplæg for ITU\u2019s administration','Bygger selv AI-tutorer og værktøjer for at forstå, hvad de kan']},
-{t:'Rådgive ledere i strategiske projekter',i:'bulb',lvl:4,h:'Fra indstillinger til ledelsen til organisatorisk omstilling',e:['Utallige indstillinger til ledelsen','Rådgivning i strategiske projekter om streaming, Absalon og medieproduktion','Fællestillidsrepræsentant for 150 AC-medarbejdere']},
-{t:'Formidle god praksis via intranet og workshops',i:'share',lvl:5,h:'Formidling er det, jeg laver hver uge',e:['Utallige tutorials og guides til undervisere','Med til at opbygge vores OBL-side og flere af vores større Absalon-projekter','Workshops og webinarer i mange formater, fra 30 minutter til halve dage','Video og podcast gennem Berg-Streaming']},
-{t:'Planlægning, detaljer og egen administration',i:'cal',lvl:4,h:'Mange bolde, styr på dem alle',e:['Koordinerer studentermedhjælpere og medieproduktion','Har drevet et pædagogikum fra planlægning til drift','Driver egen virksomhed med tilbud, booking og fakturering']},
-{t:'Engelsk i det daglige',i:'lang',lvl:4,h:'Flydende, også foran et publikum',e:['Engelsksprogede workshops for internationale miljøer','Kursus og webinar for University of Glasgow','Engelsk er arbejdssprog i mange af mine kundeopgaver']},
-{t:'Kandidatgrad i pædagogik og læring',i:'cap',lvl:5,h:'Pædagogik i bunden, IT og læring ovenpå',e:['Bachelor i pædagogik, Københavns Universitet','Cand.it. i IT, Læring og Organisatorisk Omstilling, Aalborg Universitet']}
-];
-const reqs=document.getElementById('reqs');
-reqs.innerHTML=REQ.map((r,k)=>`<div class="rq${k==0?' on':''}"><button class="req" type="button" aria-expanded="${k==0}" aria-controls="ex${k}" data-k="${k}">${ico(r.i)}<span>${esc(r.t)}</span><svg class="ic cv"><use href="#i-chev"/></svg></button><div class="exp" id="ex${k}"><div><div class="in"><h3>${esc(r.h)}</h3><ul>${r.e.map(x=>`<li>${ico('check')}<span>${esc(x)}</span></li>`).join('')}</ul></div></div></div></div>`).join('');
-reqs.addEventListener('click',e=>{const b=e.target.closest('.req');if(!b)return;const it=b.parentElement,open=!it.classList.contains('on');reqs.querySelectorAll('.rq').forEach(x=>{x.classList.remove('on');x.firstElementChild.setAttribute('aria-expanded','false')});if(open){it.classList.add('on');b.setAttribute('aria-expanded','true')}});
+<section id="ansoegning"><div class="w">
+ <div class="hd"><div><div class="tag">${ico('mail')}Ansøgning</div><h2>Vi kender hinanden. Her er resten.</h2></div></div>
+ <div class="app">
+  <div class="facts">${C.facts.map(f=>`<div class="fa rv">${ico('check')}<span>${esc(f)}</span></div>`).join('')}</div>
+  <article class="paper rv" id="paper"><div class="to">${esc(L.to)}</div>
+   ${L.p.slice(0,4).map(p=>`<p>${esc(p)}</p>`).join('')}
+   <button class="rd" type="button" id="rd">Læs resten af brevet ${ico('chev')}</button>
+   <div class="more"><div>${L.p.slice(4).map(p=>`<p>${esc(p)}</p>`).join('')}<p class="note">${esc(L.note)}</p></div></div>
+   <div class="sig"><img src="${IMG}portraet.jpg" alt=""><div><b>${esc(C.name)}</b><span>${esc(C.contact.phone)} · ${esc(C.contact.mail)}</span></div></div>
+  </article>
+ </div>
+</div></section>
 
-const CV=[
-{g:'Joberfaring',i:'brief',items:[
-{t:'Pædagogisk konsulent og e-læringskonsulent',s:'Københavns Universitet, SCIENCE, Læringsenheden',y:'2020 til nu',l:['ku-mark'],d:['AI-specialist med kompetenceudvikling for VIP og TAP','Med i de fleste af KU\u2019s AI-processer, herunder CRAFT','Superbruger og projektdeltager i Absalon (Canvas)','Undervisning af instruktorer i Absalon og undervisning ved semesterstart','Udvikling af streaming og hybrid undervisning','Koordinering af medieproduktion og studentermedhjælpere','Bestyrelsesmedlem i DUN, Dansk Universitetspædagogisk Netværk','Gode erfaringer med fondsansøgninger']},
-{t:'Pædagogisk konsulent',s:'Syddansk Universitet',y:'2018 til 2020',l:['sdu'],d:['Koordinator og underviser på universitetspædagogikum med 40 til 60 deltagere','Udvikling og afholdelse af instruktorpædagogikum','Workshops om peer feedback']},
-{t:'AI Workshop',s:'Egen virksomhed, ai-workshop.dk',y:'Sideløbende',l:['aiw-mark'],d:['79 workshops og webinarer om generativ AI for 3.593 deltagere','Kunder blandt andet KU, ITU, DTU, RUC, Aarhus Universitet og University of Glasgow','Også kommuner, faglige organisationer, pharma og private virksomheder','Fokus på deltagernes egne opgaver: prøv, reflektér, justér','Desuden Berg-Streaming (video, podcast, streaming) og PharmaConsulting.ai']},
-{t:'Fællestillidsrepræsentant',s:'AC-TAP, Frederiksberg Campus, KU',y:'Siden 2025',l:['ku-mark'],d:['Repræsenterer omkring 150 medlemmer','Dialog med ledelsen om organisationsændringer, løn og vilkår']},
-{t:'Tidligere jobs',s:'Studenterjob, lærervikar og andet',y:'Før 2018',l:['aau-mark','dtu','ku-mark'],d:['Studievejleder på Aalborg Universitet','Implementering af LMS på DTU','Lærervikar','AV, print og kopi på KU','Oplæg for gymnasieelever']}
-]},
-{g:'Uddannelse',i:'cap',items:[
-{t:'Cand.it. i IT, Læring og Organisatorisk Omstilling',s:'Aalborg Universitet',y:'2016 til 2018',l:['aau-mark'],d:['Speciale: implementering af et nyt LMS på DTU','Projekt: LMS-design for University of Jordan','Projekt: LMS-implementering for DTU LearningLab']},
-{t:'BA i pædagogik',s:'Københavns Universitet',y:'2011 til 2015',l:['ku-mark'],d:['Valgfag i Project Management, Digital Design, Virksomhedsretorik og HRM']},
-{t:'Efteruddannelse',s:'FutureLearn og Google',y:'4 kurser',ic:'book',d:['The Online Educator: People and Pedagogy','Making Blended Education Work','The Power of Podcasting for Storytelling','Grundlæggende digital marketing (Google)']}
-]},
-{g:'Personligt',i:'heart',items:[
-{t:'Sprog',s:'Dansk og engelsk',y:'2 sprog',ic:'lang',d:['Dansk: førstesprog','Engelsk: flydende, også som undervisningssprog']},
-{t:'Værktøjer',s:'Det jeg bruger i hverdagen',y:'16+',ic:'monitor',tools:['Absalon / Canvas','Articulate Rise','MS365 og Copilot','ChatGPT','Claude','NotebookLM','Zoom','FeedbackFruits','Canva','Premiere Pro','OBS','ElevenLabs','WordPress','GitHub','Synthesia','DeepL']},
-{t:'Familie, friluftsliv og nørderi',s:'Amager, København',y:'',ic:'heart',d:['Bor på Amager med min kone og vores to børn','Glad for udstyr og nørderi, både friluftsudstyr og teknologi','Foto og video er både hobby og arbejde']}
-]}
-];
-const grid=document.getElementById('cvgrid');
-grid.innerHTML=CV.map(g=>{const hasL=g.items.some(x=>x.l||x.ic);return `<div class="grp${hasL?'':' nol'}"><h3>${ico(g.i)}${esc(g.g)}</h3>${g.items.map(x=>`<details><summary>${x.l?`<span class="lg n${x.l.length}">${x.l.map(n=>`<img src="img/org/${n}.png" alt="">`).join('')}</span>`:x.ic?`<span class="lg icn">${ico(x.ic)}</span>`:(hasL?'<span class="lg none"></span>':'')}<div><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div>${x.y?`<em>${esc(x.y)}</em>`:'<i></i>'}${ico('chev')}</summary><div class="body">${x.p?`<p>${esc(x.p)}</p>`:''}${x.tools?`<div class="tools">${x.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:`<ul>${x.d.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`}</div></details>`).join('')}</div>`}).join('');
-document.getElementById('openAll').onclick=()=>grid.querySelectorAll('details').forEach(d=>d.open=true);
-document.getElementById('closeAll').onclick=()=>grid.querySelectorAll('details').forEach(d=>d.open=false);
+<section id="match"><div class="w">
+ <div class="hd"><div><div class="tag">${ico('target')}Match</div><h2>Det I søger, og det jeg har med</h2></div></div>
+ <div class="mg">${C.match.map(m=>`<div class="m rv"><div class="mi">${ico(m.i)}</div><h3>${esc(m.t)}</h3><ul>${m.e.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>`).join('')}</div>
+</div></section>
 
+<section id="cv"><div class="w">
+ <div class="hd"><div><div class="tag">${ico('brief')}CV</div><h2>Klik for detaljer</h2></div></div>
+ <div class="cvg">${C.cv.map(g=>`<div class="grp rv"><h3>${ico(g.i)}${esc(g.g)}</h3>${g.items.map(x=>`<details><summary><span class="lg n${x.l?x.l.length:1}">${logos(x)}</span><div><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div>${x.y?`<em>${esc(x.y)}</em>`:'<i></i>'}</summary><div class="body">${x.tools?`<div class="tools">${x.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:`<ul>${x.d.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`}</div></details>`).join('')}</div>`).join('')}</div>
+</div></section>
 
-const links=[...document.querySelectorAll('.links a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const mark=i=>{links.forEach((a,j)=>a.classList.toggle('on',j===i));const a=links[i],L=a&&a.parentElement;if(a&&L.scrollWidth>L.clientWidth){const x=a.offsetLeft-(L.clientWidth-a.offsetWidth)/2;if(Math.abs(L.scrollLeft-x)>4)L.scrollLeft=x}};
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id=='#top'?document.body:document.querySelector(id);if(!t)return;e.preventDefault();const y=id=='#top'?0:t.getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:calm?'auto':'smooth'});const i=links.indexOf(a);if(i>-1)mark(i)}));
-let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;let k=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<140)k=i});mark(k)})},{passive:true});
+<section id="portefolje"><div class="w">
+ <div class="hd"><div><div class="tag">${ico('layers')}Portefølje</div><h2>Ting jeg har bygget</h2></div><p style="color:var(--mut);margin:0;max-width:34ch">${esc(C.sitesLead)}</p></div>
+ <div class="sites">${C.sites.map(s=>`<a class="site rv" href="${s.u}"><div class="sh"><img src="${IMG}sites/${s.img}.jpg" alt="Forsiden af ${esc(s.n)}" loading="lazy"></div><div class="tx"><h3>${esc(s.n)}</h3><p>${esc(s.p)}</p></div></a>`).join('')}</div>
+ <div class="projs">${C.projects.map(p=>`<${p.u?`a href="${p.u}"`:'div'} class="pj rv"><span class="pl${p.logo?'':' mk'}">${p.logo?`<img src="${IMG}${p.logo}" alt="">`:`${ico(p.icon)}${esc(p.mark)}`}</span><span><b>${esc(p.n)}</b><span>${esc(p.p)}</span>${p.u?`<span class="u">${esc(p.d)} ${ico('ext')}</span>`:''}</span></${p.u?'a':'div'}>`).join('')}</div>
+</div></section>
 
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-const fmt=n=>n.toLocaleString('da-DK');
-const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cnt.unobserve(e.target);const el=e.target,to=+el.dataset.n,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1100),v=Math.round(to*(1-(1-p)**3));el.textContent=fmt(v);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}));
-document.querySelectorAll('[data-n]').forEach(el=>cnt.observe(el));
-}
-}
+<section id="kontakt"><div class="w"><div class="ct rv">
+ <div><h2>${esc(C.contact.h)}</h2><p>${esc(C.contact.p)}</p></div>
+ <div class="ways"><a class="way" href="tel:${C.contact.tel}">${ico('phone')}${esc(C.contact.phone)}</a><a class="way" href="mailto:${C.contact.mail}">${ico('mail')}${esc(C.contact.mail)}</a><a class="way" href="https://${C.contact.web}">${ico('globe')}${esc(C.contact.web)}</a></div>
+</div></div></section>
+<footer><div class="w"><span>${esc(C.foot[0])}</span><span>${esc(C.foot[1])}</span></div></footer>`;
+document.getElementById('rd').onclick=()=>document.getElementById('paper').classList.add('open');
+const links=[...document.querySelectorAll('#vn a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+let tk=false;const upd=()=>{tk=false;let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)k=i});links.forEach((a,j)=>a.classList.toggle('on',j===k))};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();
+document.body.insertAdjacentHTML('beforeend',`<dialog id="dlg"><div class="dl"><button class="x" type="button" id="dx" aria-label="Luk">×</button><h3>Hent som PDF</h3><p>Til print eller til at tage med til samtalen.</p>
+${[['samlet','Det hele samlet','Ansøgning, match, CV og portefølje · 5 sider',1],['ansoegning','Ansøgning','1 side'],['match','Match','1 side'],['cv','CV','2 sider'],['portefolje','Portefølje','1 side']].map(x=>`<a href="pdf/Kasper-Bergstroem-ITU-${x[0]}.pdf" download${x[3]?' class="all"':''}>${ico(x[3]?'layers':'doc')}<span><b>${x[1]}</b><span>${x[2]}</span></span></a>`).join('')}
+</div></dialog>`);
+const dlgE=document.getElementById('dlg');document.querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>dlgE.showModal());
+document.getElementById('dx').onclick=()=>dlgE.close();dlgE.addEventListener('click',e=>{if(e.target===dlgE)dlgE.close()});
+countUp();reveal();
 </script>
 </body>
 </html>

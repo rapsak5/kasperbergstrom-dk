@@ -1,5 +1,5 @@
 /* Fælles indhold for de tre designudkast. Samme tekst og elementer i alle tre. */
-const IMG = '../../img/';
+const IMG = window.IMG_BASE || '../../img/';
 const C = {
   name: 'Kasper Bergstrøm',
   job: 'Pædagogisk konsulent, Learning Support',
@@ -112,6 +112,7 @@ function reveal() {
 }
 function boot() {
   document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${ICONS}</svg>`);
+  if (window.NO_UDK) return;
   const cur = location.pathname.replace(/\/$/, '').split('/').pop();
   document.body.insertAdjacentHTML('beforeend', `<div class="udk" role="navigation" aria-label="Skift udkast"><span>Udkast</span>${['a', 'b', 'c', 'd'].map(k => `<a href="../${k}/"${k === cur ? ' aria-current="page"' : ''}>${k.toUpperCase()}</a>`).join('')}</div>`);
   const st = document.createElement('style');
