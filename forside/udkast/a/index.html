@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kasper Bergstrøm · Oplæg og workshops om AI</title>
+<title>Kasper Bergstrøm</title>
 <style>
 :root{--navy:#0d1a31;--navy2:#1b3157;--y:#e3a600;--y2:#f6d77a;--ys:#fdf4d8;--bg:#f2f4f8;--ink:#132036;--mut:#5d6878;--line:#e2e7ef}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
@@ -13,88 +13,102 @@ h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.015em}a{color:inherit}
 .w{max-width:1140px;margin:0 auto;padding:0 20px}
 section{padding:72px 0}
 .tag{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--y);margin-bottom:10px}
-h2{font-size:clamp(28px,4vw,42px);max-width:22ch}
-.hero{background:var(--navy);color:#fff;padding:0}
-.hero .w{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;min-height:min(92vh,760px);padding-top:40px;padding-bottom:40px}
-.hero h1{font-size:clamp(40px,6vw,76px)}
-.hero h1 em{font-style:normal;color:var(--y)}
-.hero p{color:#c9d4e8;font-size:20px;max-width:46ch;margin:22px 0 28px}
+h2{font-size:clamp(28px,4vw,42px);max-width:24ch}
+.top{position:absolute;left:0;right:0;top:0;z-index:5}.top .w{display:flex;justify-content:space-between;align-items:center;height:72px;color:#fff;font-weight:700}
+.top nav{display:flex;gap:22px;font-size:15px}.top nav a{text-decoration:none;color:#c9d4e8}.top nav a:hover{color:var(--y2)}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;min-height:min(92vh,780px);padding-top:90px;padding-bottom:50px}
+.hero .k{color:var(--y2);font-weight:700;font-size:15px;margin-bottom:16px}
+.hero h1{font-size:clamp(44px,6.6vw,84px)}
+.hero p{color:#c9d4e8;font-size:20px;max-width:48ch;margin:22px 0 28px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:99px;font-weight:700;text-decoration:none;font-size:16px}
 .btn.y{background:var(--y);color:var(--navy)}.btn.o{border:2px solid #ffffff40;color:#fff;margin-left:8px}
-.ph{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--navy2)}
+.ph{position:relative;aspect-ratio:4/5;border-radius:30px;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.ph .q{position:absolute;left:16px;right:16px;bottom:16px;background:#0d1a31e6;border-radius:18px;padding:16px 18px;font-size:15px;color:#e8edf6}
-.ph .q b{color:var(--y2)}
-.vg{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:16px;margin-top:28px}
-.v{display:flex;flex-direction:column;text-decoration:none;background:var(--bg);border-radius:22px;overflow:hidden}
-.v:first-child{grid-row:span 2}
-.v .thumb{flex:1;min-height:150px;background:linear-gradient(135deg,var(--navy),var(--navy2));display:grid;place-items:center;color:var(--y);position:relative}
-.v .thumb .ic{width:56px;height:56px;padding:14px;border-radius:50%;background:var(--y);color:var(--navy)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#0d1a31cc)}
+.ph .cap{position:absolute;left:20px;bottom:18px;z-index:1;font-size:14px;color:#dfe6f2;display:flex;gap:8px;align-items:center}.ph .cap .ic{color:var(--y)}
+.rg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.rl{background:var(--bg);border-radius:22px;padding:24px}
+.rl .ic{width:48px;height:48px;padding:12px;border-radius:50%;background:var(--navy);color:var(--y);margin-bottom:16px}
+.rl:nth-child(even) .ic{background:var(--y);color:var(--navy)}
+.rl h3{font-size:19px;margin-bottom:8px}.rl p{margin:0;color:var(--mut);font-size:15px}
+.vid{background:var(--navy);color:#fff}
+.vid .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.vid .hd a{color:var(--y2);font-weight:700;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.v{text-decoration:none;display:flex;flex-direction:column;background:var(--navy2);border-radius:22px;overflow:hidden;transition:transform .25s}
+.v:hover{transform:translateY(-3px)}
+.v .thumb{aspect-ratio:9/11;background:linear-gradient(160deg,#24427a,var(--navy));display:grid;place-items:center;position:relative}
+.v .thumb .ic{width:64px;height:64px;padding:18px;border-radius:50%;background:var(--y);color:var(--navy)}
 .v .thumb i{position:absolute;top:12px;left:12px;font-style:normal;font-size:12px;color:#a4b1c6;background:#ffffff14;padding:4px 10px;border-radius:99px}
-.v b{padding:16px 18px 0}.v .s{padding:2px 18px 16px;color:var(--mut);font-size:14px}
-.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
-.tp{border:1px solid var(--line);border-radius:22px;padding:24px}
-.tp .ic{width:44px;height:44px;padding:10px;border-radius:50%;background:var(--ys);color:var(--navy);margin-bottom:14px}
-.tp h3{font-size:19px;margin-bottom:6px}.tp p{margin:0;color:var(--mut);font-size:15px}
-.how{background:var(--bg)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:28px;counter-reset:s}
-.step{padding:0 20px 0 0;border-top:3px solid var(--y);padding-top:18px}
-.step b{display:block;font-size:20px;margin-bottom:6px}.step span{color:var(--mut);font-size:15px}
-.cl{display:flex;flex-wrap:wrap;gap:34px;align-items:center;margin-top:24px}
-.cl img{height:44px;max-width:130px;object-fit:contain;filter:grayscale(1);opacity:.75}
+.v b{padding:16px 18px 0;font-size:18px}.v .s{padding:2px 18px 18px;color:#a4b1c6;font-size:14px}
+.bd{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:start}
+.bl{display:grid;gap:12px}
+.b{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.b .lg{width:56px;height:56px;border-radius:50%;background:var(--ys);display:grid;place-items:center;color:var(--navy)}
+.b .lg img{width:36px;height:36px;object-fit:contain}.b .lg .ic{width:26px;height:26px}
+.b b{display:block;font-size:17px}.b span{display:block;color:var(--mut);font-size:15px}.b em{font-style:normal;font-size:13px;color:var(--navy);font-weight:700}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.st{text-decoration:none;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.st:hover{transform:translateY(-3px);box-shadow:0 14px 34px #0d1a3114}
+.st img{aspect-ratio:16/9;width:100%;object-fit:cover;object-position:top;display:block;background:var(--bg)}
+.st div{padding:14px 16px}.st b{display:block}.st span{color:var(--mut);font-size:14px}
+.cl{display:flex;flex-wrap:wrap;gap:34px;align-items:center;margin-top:22px}
+.cl img{height:40px;max-width:120px;object-fit:contain;filter:grayscale(1);opacity:.7}
 .ct{background:var(--y);color:var(--navy);border-radius:30px;padding:clamp(28px,5vw,56px);display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
-.ct h2{max-width:18ch}
-.ct .btn{background:var(--navy);color:#fff}
-footer{padding:26px 0;color:var(--mut);font-size:14px}footer .w{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-@media(max-width:900px){.hero .w{grid-template-columns:1fr}.ph{max-width:420px}.vg{grid-template-columns:1fr;grid-template-rows:auto}.v:first-child{grid-row:auto}.tg,.steps{grid-template-columns:1fr 1fr;gap:16px}}
-@media(max-width:520px){.tg,.steps{grid-template-columns:1fr}.btn.o{margin:10px 0 0}}
+.ct .ways{display:flex;gap:10px;flex-wrap:wrap}.ct .btn{background:var(--navy);color:#fff}.ct .btn.l{background:#fff;color:var(--navy)}
+footer{padding:26px 0;color:var(--mut);font-size:14px}
+@media(max-width:900px){.top nav{display:none}.hero .w{grid-template-columns:1fr}.ph{max-width:420px}.rg{grid-template-columns:1fr 1fr}.vg{grid-template-columns:1fr 1fr}.bd{grid-template-columns:1fr}.sg{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.rg,.vg,.sg{grid-template-columns:1fr}.btn.o{margin:10px 0 0}}
 </style>
 </head>
 <body>
+<div class="top"><div class="w"><span>Kasper Bergstrøm</span><nav><a href="#om">Om mig</a><a href="#video">Video</a><a href="#bestyrelser">Bestyrelser</a><a href="#projekter">Projekter</a><a href="#kontakt">Kontakt</a></nav></div></div>
 <header class="hero"><div class="w">
  <div>
-  <h1>AI, som folk faktisk <em>bruger</em> mandag morgen.</h1>
-  <p>Jeg holder oplæg og workshops om generativ AI for medarbejdere, ledere og undervisere. Ingen hype. Deltagerne arbejder med deres egne opgaver og går hjem med noget, de kan bruge.</p>
-  <a class="btn y" href="#video">Se mig holde oplæg</a><a class="btn o" href="#kontakt">Book et oplæg</a>
+  <div class="k">Oplægsholder · e-læringskonsulent · iværksætter</div>
+  <h1>Jeg får teknologi til at give mening for mennesker.</h1>
+  <p id="intro"></p>
+  <a class="btn y" href="#video">Se mig i aktion</a><a class="btn o" href="#kontakt">Kontakt mig</a>
  </div>
- <div class="ph"><img src="../../../itu/img/portraet.jpg" alt="Portræt af Kasper Bergstrøm"><div class="q"><b>Kasper Bergstrøm</b><br>Oplægsholder, e-læringskonsulent og indehaver af AI Workshop</div></div>
+ <div class="ph"><img src="../../../itu/img/portraet.jpg" alt="Portræt af Kasper Bergstrøm"><span class="cap"><svg class="ic"><use href="#i-mount"/></svg>Amager, København</span></div>
 </div></header>
 
-<section id="video"><div class="w">
- <div class="tag">Video</div><h2>Se, hvordan jeg er foran et lokale</h2>
- <div class="vg" id="vg"></div>
+<section id="om"><div class="w">
+ <div class="tag">Det laver jeg</div><h2>Fire spor, der hænger sammen</h2>
+ <div class="rg" id="roles"></div>
 </div></section>
 
-<section class="how"><div class="w">
- <div class="tag">Sådan arbejder jeg</div><h2>Kort teori. Meget prøv selv.</h2>
- <div class="steps">
-  <div class="step"><b>Vis</b><span>Live-demo af det, der er nyt og relevant for netop jer.</span></div>
-  <div class="step"><b>Prøv</b><span>Deltagerne arbejder med deres egne mails, dokumenter og møder.</span></div>
-  <div class="step"><b>Reflektér</b><span>Hvad virkede, hvad gjorde ikke, og hvad må man?</span></div>
-  <div class="step"><b>Tag med hjem</b><span>Én ting, man kan gøre mandag morgen.</span></div>
- </div>
+<section id="video" class="vid"><div class="w">
+ <div class="hd"><div><div class="tag">Video</div><h2>Sådan er jeg foran et lokale</h2></div><a href="https://www.linkedin.com/in/kasper-bergstrom/recent-activity/videos/">Alle videoer på LinkedIn <svg class="ic"><use href="#i-ext"/></svg></a></div>
+ <div class="vg" id="vids"></div>
 </div></section>
 
-<section><div class="w">
- <div class="tag">Emner</div><h2>Det taler jeg om</h2>
- <div class="tg" id="tg"></div>
+<section id="bestyrelser"><div class="w bd">
+ <div><div class="tag">Bestyrelser og tillidsposter</div><h2>Jeg ved, hvordan beslutninger bliver til</h2><p style="color:var(--mut);max-width:40ch">Bestyrelsesarbejde er projektledelse med mange ejere: dagsordener, budgetter, prioriteringer og at få folk med. Det har jeg lavet i flere år ved siden af mit job.</p></div>
+ <div class="bl" id="boards"></div>
 </div></section>
 
-<section style="padding-top:0"><div class="w">
- <div class="tag">Har holdt oplæg for blandt andre</div>
+<section id="projekter" style="background:var(--bg)"><div class="w">
+ <div class="tag">Projekter</div><h2>Ting jeg har bygget</h2>
+ <div class="sg" id="sites"></div>
+ <div class="tag" style="margin-top:46px">Har holdt oplæg for blandt andre</div>
  <div class="cl" id="cl"></div>
 </div></section>
 
-<section id="kontakt" style="padding-top:0"><div class="w"><div class="ct">
- <h2>Skal jeg komme forbi?</h2>
- <div><a class="btn" href="mailto:kasper@ai-workshop.dk">kasper@ai-workshop.dk</a></div>
+<section id="kontakt"><div class="w"><div class="ct">
+ <h2>Skal vi tales ved?</h2>
+ <div class="ways"><a class="btn" href="mailto:kasper@ai-workshop.dk">Skriv en mail</a><a class="btn l" href="https://www.linkedin.com/in/kasper-bergstrom">LinkedIn</a></div>
 </div></div></section>
-<footer><div class="w"><span>Kasper Bergstrøm · Amager, København</span><span><a href="https://ai-workshop.dk">ai-workshop.dk</a> · <a href="https://www.linkedin.com/in/kasper-bergstrom">LinkedIn</a></span></div></footer>
+<footer><div class="w">Kasper Bergstrøm · Amager, København · +45 24 42 54 25</div></footer>
 <script src="../../../itu/js/icons.js"></script><script src="../shared.js"></script>
 <script>
 icons();udk();
-document.getElementById('vg').innerHTML=vids('v');
-document.getElementById('tg').innerHTML=TOPICS.map(t=>`<div class="tp">${ico(t[0])}<h3>${t[1]}</h3><p>${t[2]}</p></div>`).join('');
-document.getElementById('cl').innerHTML=CLIENTS.map(c=>`<img src="../../../itu/img/org/${c}.png" alt="${c.toUpperCase()}">`).join('');
+fill('intro',ME.intro);
+fill('roles',ROLES.map(r=>`<div class="rl">${ico(r[0])}<h3>${r[1]}</h3><p>${r[2]}</p></div>`).join(''));
+fill('vids',vids('v'));
+fill('boards',BOARDS.map(b=>`<div class="b"><span class="lg">${b.l?`<img src="${IMGB}org/${b.l}.png" alt="">`:ico('users')}</span><div><b>${b.t}</b><span>${b.r}</span><em>${b.y}</em></div></div>`).join(''));
+fill('sites',SITES.map(s=>`<a class="st" href="${s[1]}"><img src="${IMGB}sites/${s[2]}.jpg" alt="" loading="lazy"><div><b>${s[0]}</b><span>${s[3]}</span></div></a>`).join(''));
+fill('cl',CLIENTS.map(c=>`<img src="${IMGB}org/${c}.png" alt="${c.toUpperCase()}">`).join(''));
 </script>
 </body></html>

@@ -5,68 +5,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kasper Bergstrøm</title>
 <style>
-:root{--navy:#0d1a31;--navy2:#162a4d;--navy3:#1f3863;--y:#e3a600;--y2:#f6d77a;--mut:#a4b1c6}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#1f3863,var(--navy) 60%);color:#fff;font:16px/1.5 Arial,Helvetica,sans-serif;padding:48px 18px 110px}
-h1,h2,h3{margin:0;line-height:1.1}a{color:inherit}
+:root{--navy:#0d1a31;--navy2:#1b3157;--y:#e3a600;--y2:#f6d77a;--ys:#fdf4d8;--bg:#f2f4f8;--card:#fff;--ink:#132036;--mut:#5d6878;--line:#e2e7ef;--r:22px}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;padding-bottom:80px}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.015em}a{color:inherit}
 .ic{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.col{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-.me{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:10px}
-.av{position:relative;width:144px;height:144px}
-.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 18%;position:relative;z-index:1}
-.av::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:3px solid var(--y);border-right-color:transparent;border-bottom-color:transparent;animation:spin 40s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.me h1{font-size:30px;margin-top:10px}
-.me p{color:var(--mut);margin:0;max-width:38ch}
-.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.chips span{font-size:13px;background:#ffffff12;border-radius:99px;padding:5px 12px;color:#dfe6f2}
-.lk{display:flex;align-items:center;gap:14px;background:#fff;color:var(--navy);border-radius:18px;padding:16px 18px;text-decoration:none;font-weight:700;font-size:17px;transition:transform .2s}
-.lk:hover{transform:translateY(-2px)}
-.lk .ic{width:42px;height:42px;padding:10px;border-radius:50%;background:var(--y);color:var(--navy)}
-.lk small{display:block;font-weight:400;color:#5d6878;font-size:14px}
-.lk .ar{margin-left:auto;width:20px;height:20px;padding:0;background:none;transform:rotate(-90deg)}
-.lk.y{background:var(--y)}.lk.y .ic{background:var(--navy);color:var(--y)}.lk.y small{color:var(--navy)}
-h2{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--y);margin:22px 0 2px}
-.vs{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
-.vc{scroll-snap-align:start;background:var(--navy2);border:1px solid #ffffff14;border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
-.vc .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,var(--navy3),var(--navy));display:grid;place-items:center;position:relative}
-.vc .thumb .ic{width:52px;height:52px;padding:14px;border-radius:50%;background:var(--y);color:var(--navy)}
-.vc .thumb i{position:absolute;top:10px;left:10px;font-style:normal;font-size:12px;color:var(--mut)}
-.vc b{padding:12px 14px 0}.vc .s{padding:0 14px 14px;color:var(--mut);font-size:14px}
-.tp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tp div{background:#ffffff0d;border:1px solid #ffffff14;border-radius:16px;padding:14px}
-.tp .ic{color:var(--y);width:24px;height:24px;margin-bottom:6px}
-.tp b{display:block;font-size:15px}.tp span{font-size:13px;color:var(--mut);line-height:1.4;display:block;margin-top:2px}
-.ft{text-align:center;color:var(--mut);font-size:13px;margin-top:22px}
-@media(max-width:420px){.tp{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.av::before{animation:none}}
+.shell{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;background:var(--navy);color:#fff;padding:30px 20px;display:flex;flex-direction:column;gap:24px}
+.who img{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:50% 18%;box-shadow:0 0 0 3px var(--navy),0 0 0 5px var(--y)}
+.who b{display:block;font-size:21px;margin-top:14px}.who span{color:#a4b1c6;font-size:14px;line-height:1.4;display:block;margin-top:4px}
+.vn{display:flex;flex-direction:column;gap:2px}
+.vn a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;text-decoration:none;color:#a4b1c6;font-weight:700;font-size:15px}
+.vn a:hover{background:#ffffff12;color:#fff}.vn a.on{background:var(--y);color:var(--navy)}
+.sc{margin-top:auto;display:grid;gap:6px;font-size:13px}.sc a{display:flex;gap:10px;align-items:center;text-decoration:none;color:#a4b1c6}.sc a:hover{color:var(--y2)}
+main{padding:0 clamp(18px,3vw,40px)}
+section{padding:48px 0;max-width:1060px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--y);margin-bottom:8px}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:20px}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:30px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.t.intro{grid-column:span 2;background:var(--navy);color:#fff;border:0;padding:clamp(26px,4vw,44px)}
+.intro h1{font-size:clamp(34px,4.6vw,56px);max-width:16ch}.intro h1 em{font-style:normal;color:var(--y)}
+.intro p{color:#c9d4e8;font-size:18px;max-width:56ch;margin:18px 0 0}
+.t.q{background:var(--y);border:0;display:flex;flex-direction:column;justify-content:space-between;color:var(--navy)}
+.q p{font-size:21px;font-weight:700;line-height:1.3;margin:0}.q span{font-size:14px}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rl{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start}
+.rl .ic{width:56px;height:56px;padding:14px;border-radius:50%;background:var(--navy);color:var(--y)}
+.rl:nth-child(even) .ic{background:var(--y);color:var(--navy)}
+.rl h3{font-size:18px;margin:4px 0 6px}.rl p{margin:0;color:var(--mut);font-size:15px}
+.tl{position:relative;display:grid;gap:12px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:8px;top:12px;bottom:12px;width:3px;border-radius:2px;background:linear-gradient(var(--y),var(--line))}
+.bo{position:relative;display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center}
+.bo::before{content:"";position:absolute;left:-26px;top:50%;margin-top:-7px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--y)}
+.bo .lg{width:52px;height:52px;border-radius:12px;background:var(--bg);display:grid;place-items:center;color:var(--navy)}.bo .lg img{width:36px}
+.bo b{display:block}.bo span{color:var(--mut);font-size:14px}
+.bo em{font-style:normal;font-size:12px;font-weight:700;color:var(--navy);background:var(--ys);padding:5px 10px;border-radius:99px;white-space:nowrap}
+.pm{margin-top:14px;background:var(--ys);border-radius:16px;padding:16px 18px;display:flex;gap:12px;font-size:15px}.pm .ic{color:var(--navy);width:24px;height:24px}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.v{text-decoration:none;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.v .thumb{aspect-ratio:16/10;background:linear-gradient(135deg,var(--navy2),var(--navy));display:grid;place-items:center;position:relative}
+.v .thumb .ic{width:52px;height:52px;padding:14px;border-radius:50%;background:var(--y);color:var(--navy)}
+.v .thumb i{position:absolute;top:10px;left:10px;font-style:normal;font-size:12px;color:#a4b1c6}
+.v b{padding:14px 16px 0}.v .s{padding:0 16px 16px;color:var(--mut);font-size:14px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.st{text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .25s}
+.st:hover{transform:translateY(-3px)}
+.st img{aspect-ratio:16/9;width:100%;object-fit:cover;object-position:top;display:block}
+.st div{padding:12px 16px 16px}.st b{display:block}.st span{color:var(--mut);font-size:14px}
+.ct{background:var(--y);border-radius:28px;padding:clamp(26px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--navy)}
+.way{display:inline-flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:14px 18px;text-decoration:none;font-weight:700;margin:4px}
+@media(max-width:1000px){.shell{grid-template-columns:1fr}aside{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;padding:10px 16px}.who{display:flex;align-items:center;gap:10px}.who img{width:40px;height:40px;box-shadow:0 0 0 2px var(--y)}.who b{margin:0;font-size:16px}.who span,.sc{display:none}.vn{position:fixed;left:10px;right:10px;bottom:74px;flex-direction:row;background:var(--navy);border-radius:16px;padding:5px;z-index:40;box-shadow:0 10px 30px #0006}.vn a{flex:1;flex-direction:column;gap:4px;padding:8px 2px;font-size:11px}.vn a span{display:block}body{padding-bottom:150px}.bento{grid-template-columns:1fr}.t.intro{grid-column:auto}.vg,.sg{grid-template-columns:1fr 1fr}.rg{grid-template-columns:1fr}}
+@media(max-width:560px){.vg,.sg{grid-template-columns:1fr}.bo{grid-template-columns:44px 1fr}.bo em{display:none}}
 </style>
 </head>
 <body>
-<div class="col">
- <div class="me">
-  <div class="av"><img src="../../../itu/img/portraet.jpg" alt="Portræt af Kasper Bergstrøm"></div>
-  <h1>Kasper Bergstrøm</h1>
-  <p>Jeg holder oplæg og workshops om AI i arbejdslivet og i undervisningen.</p>
-  <div class="chips"><span>Oplægsholder</span><span>E-læringskonsulent</span><span>AI Workshop</span></div>
- </div>
- <a class="lk y" href="#video"><svg class="ic"><use href="#i-video"/></svg><span>Se mig holde oplæg<small>Tre korte klip</small></span><svg class="ic ar"><use href="#i-chev"/></svg></a>
- <a class="lk" href="https://ai-workshop.dk"><svg class="ic"><use href="#i-spark"/></svg><span>Book et oplæg eller en workshop<small>ai-workshop.dk</small></span><svg class="ic ar"><use href="#i-chev"/></svg></a>
- <a class="lk" href="https://www.linkedin.com/in/kasper-bergstrom"><svg class="ic"><use href="#i-users"/></svg><span>Følg med på LinkedIn<small>Korte opslag om AI, der virker</small></span><svg class="ic ar"><use href="#i-chev"/></svg></a>
- <a class="lk" href="mailto:kasper@ai-workshop.dk"><svg class="ic"><use href="#i-mail"/></svg><span>Skriv til mig<small>kasper@ai-workshop.dk</small></span><svg class="ic ar"><use href="#i-chev"/></svg></a>
- <h2 id="video">Video</h2>
- <div class="vs" id="vs"></div>
- <h2>Det taler jeg om</h2>
- <div class="tp" id="tp"></div>
- <h2>Ting jeg har bygget</h2>
- <div class="tp" id="sites"></div>
- <div class="ft">Kasper Bergstrøm · Amager, København · +45 24 42 54 25</div>
+<div class="shell">
+<aside>
+ <div class="who"><img src="../../../itu/img/portraet.jpg" alt=""><div><b>Kasper Bergstrøm</b><span>Oplægsholder, e-læringskonsulent og iværksætter</span></div></div>
+ <nav class="vn" id="vn"><a href="#start"><svg class="ic"><use href="#i-spark"/></svg><span>Start</span></a><a href="#roller"><svg class="ic"><use href="#i-layers"/></svg><span>Det laver jeg</span></a><a href="#bestyrelser"><svg class="ic"><use href="#i-users"/></svg><span>Bestyrelser</span></a><a href="#video"><svg class="ic"><use href="#i-video"/></svg><span>Video</span></a><a href="#projekter"><svg class="ic"><use href="#i-globe"/></svg><span>Projekter</span></a><a href="#kontakt"><svg class="ic"><use href="#i-phone"/></svg><span>Kontakt</span></a></nav>
+ <div class="sc"><a href="mailto:kasper@ai-workshop.dk"><svg class="ic"><use href="#i-mail"/></svg>kasper@ai-workshop.dk</a><a href="https://www.linkedin.com/in/kasper-bergstrom"><svg class="ic"><use href="#i-ext"/></svg>LinkedIn</a></div>
+</aside>
+<main>
+<section id="start"><div class="bento">
+ <div class="t intro"><h1>Læring, teknologi og <em>mennesker</em>.</h1><p id="intro"></p></div>
+ <div class="t q"><p>"Det her kan jeg bruge i morgen."</p><span>Det er det, jeg gerne vil have, at folk siger efter et oplæg.</span></div>
+</div></section>
+<section id="roller"><div class="tag">Det laver jeg</div><h2>Fire spor</h2><div class="rg" id="roles"></div></section>
+<section id="bestyrelser"><div class="tag">Bestyrelser og tillidsposter</div><h2>Erfaring fra bordenden</h2>
+ <div class="tl" id="boards"></div>
+ <div class="pm"><svg class="ic"><use href="#i-route"/></svg><span>Bestyrelsesarbejde er projektledelse uden chef: budgetter, prioriteringer og at få et flertal med. Det bruger jeg, hver gang et projekt har mange ejere.</span></div>
+</section>
+<section id="video"><div class="tag">Video</div><h2>Se mig holde oplæg</h2><div class="vg" id="vids"></div></section>
+<section id="projekter"><div class="tag">Projekter</div><h2>Ting jeg har bygget</h2><div class="sg" id="sites"></div></section>
+<section id="kontakt"><div class="ct"><h2 style="margin:0">Skriv eller ring.</h2><div><a class="way" href="mailto:kasper@ai-workshop.dk"><svg class="ic"><use href="#i-mail"/></svg>kasper@ai-workshop.dk</a><a class="way" href="tel:+4524425425"><svg class="ic"><use href="#i-phone"/></svg>+45 24 42 54 25</a></div></div></section>
+</main>
 </div>
 <script src="../../../itu/js/icons.js"></script><script src="../shared.js"></script>
 <script>
 icons();udk();
-document.getElementById('vs').innerHTML=vids('vc');
-document.getElementById('tp').innerHTML=TOPICS.map(t=>`<div>${ico(t[0])}<b>${t[1]}</b><span>${t[2]}</span></div>`).join('');
-document.getElementById('sites').innerHTML=SITES.map(s=>`<a href="${s[1]}" style="text-decoration:none"><div style="height:100%">${ico('globe')}<b>${s[0]}</b><span>${s[2]}</span></div></a>`).join('');
+fill('intro',ME.intro);
+fill('roles',ROLES.map(r=>`<div class="t rl">${ico(r[0])}<div><h3>${r[1]}</h3><p>${r[2]}</p></div></div>`).join(''));
+fill('boards',BOARDS.map(b=>`<div class="t bo"><span class="lg">${b.l?`<img src="${IMGB}org/${b.l}.png" alt="">`:ico('users')}</span><div><b>${b.t}</b><span>${b.r}</span></div><em>${b.y}</em></div>`).join(''));
+fill('vids',vids('v'));
+fill('sites',SITES.map(s=>`<a class="st" href="${s[1]}"><img src="${IMGB}sites/${s[2]}.jpg" alt="" loading="lazy"><div><b>${s[0]}</b><span>${s[3]}</span></div></a>`).join(''));
+const links=[...document.querySelectorAll('#vn a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const upd=()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)k=i});links.forEach((a,j)=>a.classList.toggle('on',j===k))};addEventListener('scroll',upd,{passive:true});upd();
 </script>
 </body></html>

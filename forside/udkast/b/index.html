@@ -5,87 +5,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kasper Bergstrøm</title>
 <style>
-:root{--navy:#0d1a31;--y:#e3a600;--ys:#fdf4d8;--ink:#1a1f29;--mut:#626b78;--line:#e4e6ea;--bg:#faf9f6}
+:root{--navy:#0d1a31;--y:#e3a600;--ys:#fdf4d8;--ink:#1a1f29;--mut:#626b78;--line:#dcdfe4;--bg:#faf9f6}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Georgia,'Times New Roman',serif;padding-bottom:80px}
-h1,h2,h3,.sans{font-family:Arial,Helvetica,sans-serif}
-h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}a{color:inherit;text-decoration-color:var(--y);text-underline-offset:3px;text-decoration-thickness:2px}
+h1,h2,h3,.sans,nav{font-family:Arial,Helvetica,sans-serif}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em}a{color:inherit;text-decoration-color:var(--y);text-underline-offset:3px;text-decoration-thickness:2px}
 .ic{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.page{max-width:1060px;margin:0 auto;padding:56px 22px;display:grid;grid-template-columns:260px 1fr;gap:64px}
-aside{position:sticky;top:40px;align-self:start}
-aside img{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 18%;box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--y)}
-aside h1{font-size:26px;margin:22px 0 6px}
-aside p{font-size:15px;color:var(--mut);margin:0 0 18px;font-family:Arial,Helvetica,sans-serif;line-height:1.5}
-aside nav{display:flex;flex-direction:column;gap:6px;font:700 15px Arial,Helvetica,sans-serif;border-top:1px solid var(--line);padding-top:16px}
-aside nav a{text-decoration:none;color:var(--mut)}aside nav a:hover{color:var(--ink)}
-main>section{padding-bottom:56px;margin-bottom:56px;border-bottom:1px solid var(--line)}
-main>section:last-child{border:0}
-.lede{font-size:clamp(26px,3.2vw,36px);line-height:1.3;margin:0 0 22px;font-family:Georgia,serif}
-.lede em{font-style:normal;background:linear-gradient(transparent 62%,var(--ys) 62%)}
-h2{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--y);margin-bottom:22px}
-.pr{counter-reset:p;display:grid;gap:22px}
-.pr div{display:grid;grid-template-columns:44px 1fr;gap:16px}
-.pr div::before{counter-increment:p;content:counter(p);font:700 22px Arial;color:var(--navy);width:44px;height:44px;border-radius:50%;background:var(--ys);display:grid;place-items:center}
-.pr b{font-family:Arial,Helvetica,sans-serif;display:block;font-size:19px;margin-bottom:2px}
-.pr span{color:var(--mut)}
-.vl{display:grid;gap:14px}
-.vr{display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:center;text-decoration:none;padding:10px;border-radius:16px}
-.vr:hover{background:#fff}
-.vr .thumb{aspect-ratio:16/9;border-radius:12px;background:var(--navy);display:grid;place-items:center;color:var(--y);position:relative}
-.vr .thumb .ic{width:34px;height:34px}
-.vr .thumb i{position:absolute;bottom:6px;left:6px;font:12px Arial;color:#a4b1c6;font-style:normal}
-.vr b{font:700 19px/1.3 Arial,Helvetica,sans-serif;display:block}.vr .s{color:var(--mut);font-size:15px}
-.vr{grid-template-areas:"t b" "t s"}.vr .thumb{grid-area:t}.vr b{grid-area:b;align-self:end}.vr .s{grid-area:s;align-self:start}
-.st{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.st li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding-bottom:10px;flex-wrap:wrap}
-.st a{font:700 18px Arial,Helvetica,sans-serif}.st span{color:var(--mut);font-size:16px}
-.mail{font:700 clamp(22px,3vw,30px) Arial,Helvetica,sans-serif}
-@media(max-width:820px){.page{grid-template-columns:1fr;gap:28px;padding-top:32px}aside{position:static;display:grid;grid-template-columns:96px 1fr;gap:4px 18px;align-items:center}aside img{width:96px;height:96px}aside h1{margin:0}aside p{grid-column:2;margin:0}aside nav{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:16px;margin-top:12px}.vr{grid-template-columns:120px 1fr}}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;padding:26px 0;font-size:15px;font-weight:700;border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:22px}nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
+.mast{display:grid;grid-template-columns:1fr 340px;gap:50px;align-items:end;padding:60px 0 50px;border-bottom:1px solid var(--line)}
+.mast h1{font-size:clamp(56px,10vw,132px);line-height:.92}
+.mast h1 span{color:var(--y)}
+.mast .sub{font:700 18px Arial,Helvetica,sans-serif;margin-top:22px;color:var(--mut)}
+.mast img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:4px;filter:grayscale(.15)}
+.cols{display:grid;grid-template-columns:200px 1fr;gap:50px;padding:56px 0;border-bottom:1px solid var(--line)}
+.cols h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--y);padding-top:8px}
+.lede{font-size:clamp(24px,2.8vw,32px);line-height:1.35;margin:0 0 20px}
+.two{columns:2;column-gap:40px}.two p{margin:0 0 14px;break-inside:avoid}
+.rl{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+.rl b{font:700 20px Arial,Helvetica,sans-serif;display:flex;gap:10px;align-items:center;margin-bottom:4px}.rl b .ic{color:var(--y)}
+.rl p{margin:0;color:var(--mut);font-size:17px}
+.bl{display:grid}
+.bo{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:16px 0;border-top:1px solid var(--line)}
+.bo:first-child{border-top:0;padding-top:0}
+.bo b{font:700 20px Arial,Helvetica,sans-serif}.bo span{color:var(--mut);grid-column:1}.bo em{grid-row:1/3;grid-column:2;font:700 13px Arial;color:var(--navy);background:var(--ys);border-radius:99px;padding:5px 12px;align-self:start;font-style:normal;white-space:nowrap}
+.note{font-size:16px;color:var(--mut);margin-top:16px}
+.vl{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.vr{text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.vr .thumb{aspect-ratio:4/5;background:var(--navy);border-radius:4px;display:grid;place-items:center;color:var(--y);position:relative}
+.vr .thumb .ic{width:40px;height:40px}.vr .thumb i{position:absolute;bottom:10px;left:10px;font:12px Arial;color:#a4b1c6;font-style:normal}
+.vr b{font:700 18px/1.3 Arial,Helvetica,sans-serif}.vr .s{color:var(--mut);font-size:15px}
+.sl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.sl li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.sl a{font:700 17px Arial,Helvetica,sans-serif}.sl span{color:var(--mut);font-size:15px}
+.mail{font:700 clamp(26px,4vw,44px) Arial,Helvetica,sans-serif;display:inline-block;margin:6px 0 10px}
+@media(max-width:860px){nav div{display:none}.mast{grid-template-columns:1fr}.mast img{max-width:300px}.cols{grid-template-columns:1fr;gap:16px}.two{columns:1}.rl,.sl{grid-template-columns:1fr}.vl{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.vl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="page">
-<aside>
+<div class="w">
+<nav><span>kasperbergstrøm.dk</span><div><a href="#om">Om</a><a href="#roller">Det laver jeg</a><a href="#bestyrelser">Bestyrelser</a><a href="#video">Video</a><a href="#projekter">Projekter</a></div></nav>
+<header class="mast">
+ <div><h1>Kasper<br>Bergstrøm<span>.</span></h1><div class="sub">Oplægsholder, e-læringskonsulent og iværksætter. Amager, København.</div></div>
  <img src="../../../itu/img/portraet.jpg" alt="Portræt af Kasper Bergstrøm">
- <h1>Kasper Bergstrøm</h1>
- <p>Oplægsholder og e-læringskonsulent. Arbejder med AI, læring og organisationer. Bor på Amager.</p>
- <nav><a href="#tror">Hvad jeg tror på</a><a href="#video">Video</a><a href="#lavet">Ting jeg har lavet</a><a href="#skriv">Skriv til mig</a></nav>
-</aside>
-<main>
- <section>
-  <p class="lede">Jeg hjælper mennesker med at bruge AI i deres <em>eget</em> arbejde. Ikke AI for AI'ens skyld.</p>
-  <p>Jeg har arbejdet med universitetspædagogik og læringsteknologi i otte år, først på Syddansk Universitet og nu på Københavns Universitet. Ved siden af driver jeg AI Workshop, hvor jeg holder oplæg og workshops for universiteter, kommuner, faglige organisationer og virksomheder.</p>
-  <p>Teknologi er ikke interessant i sig selv. Den bliver interessant, når den gør en arbejdsdag lettere, bedre eller lidt sjovere.</p>
- </section>
- <section id="tror">
-  <h2>Hvad jeg tror på</h2>
-  <div class="pr">
-   <div><p style="margin:0"><b>Man lærer AI ved at bruge det</b><span>Prøv, reflektér, justér, prøv igen. Teorien kommer bagefter, hvis den overhovedet skal med.</span></p></div>
-   <div><p style="margin:0"><b>Teknik, pædagogik og cases</b><span>Det er ikke nok at vide, hvad værktøjet kan. Man skal vide, hvordan folk lærer det, og hvilket problem det løser.</span></p></div>
-   <div><p style="margin:0"><b>Fra lommen til kulturen</b><span>AI starter hos den enkelte. Det bliver først rigtig værdifuldt, når teamet og organisationen taler om det.</span></p></div>
-   <div><p style="margin:0"><b>Ærlige forbehold hører med</b><span>Fejl, data, ophavsret og faglighed. Ikke som en løftet pegefinger, men som en del af den praktiske brug.</span></p></div>
-  </div>
- </section>
- <section id="video">
-  <h2>Video</h2>
-  <div class="vl" id="vl"></div>
- </section>
- <section id="lavet">
-  <h2>Ting jeg har lavet</h2>
-  <ul class="st" id="st"></ul>
- </section>
- <section id="skriv">
-  <h2>Skriv til mig</h2>
-  <p>Om et oplæg, en workshop eller bare en snak om AI og læring.</p>
-  <a class="mail" href="mailto:kasper@ai-workshop.dk">kasper@ai-workshop.dk</a>
-  <p class="sans" style="font-size:15px;color:var(--mut)">+45 24 42 54 25 · <a href="https://www.linkedin.com/in/kasper-bergstrom">LinkedIn</a></p>
- </section>
-</main>
+</header>
+<section class="cols" id="om"><h2>Om mig</h2><div>
+ <p class="lede">Jeg lærer ved at prøve ting af. Og jeg underviser ved at lade andre gøre det samme.</p>
+ <div class="two">
+  <p>Jeg er uddannet pædagog fra Københavns Universitet og cand.it. i IT, Læring og Organisatorisk Omstilling fra Aalborg Universitet. Tre spor har fulgt mig hele vejen: universitetspædagogik, læringsteknologi og organisatorisk læring.</p>
+  <p>Til daglig er jeg e-læringskonsulent på Københavns Universitet. Før det var jeg på Syddansk Universitet, hvor jeg koordinerede og underviste på universitetspædagogikum.</p>
+  <p>Ved siden af holder jeg oplæg og workshops for universiteter, kommuner, faglige organisationer og virksomheder. Mest om AI, men altid med udgangspunkt i det arbejde, folk faktisk laver.</p>
+  <p>Og så bygger jeg ting. Sites, små værktøjer, læringsspil og en gang imellem en podcast.</p>
+ </div>
+</div></section>
+<section class="cols" id="roller"><h2>Det laver jeg</h2><div class="rl" id="roles"></div></section>
+<section class="cols" id="bestyrelser"><h2>Bestyrelser og tillidsposter</h2><div>
+ <div class="bl" id="boards"></div>
+ <p class="note">Bestyrelsesarbejde har lært mig at lede projekter, hvor ingen er chef: budgetter, prioriteringer, kongresforslag og at få et flertal med.</p>
+</div></section>
+<section class="cols" id="video"><h2>Video</h2><div>
+ <div class="vl" id="vids"></div>
+ <p class="note sans">Flere korte videoer på <a href="https://www.linkedin.com/in/kasper-bergstrom/recent-activity/videos/">LinkedIn</a>.</p>
+</div></section>
+<section class="cols" id="projekter"><h2>Projekter</h2><ul class="sl" id="sites"></ul></section>
+<section class="cols" id="kontakt" style="border:0"><h2>Kontakt</h2><div>
+ <a class="mail" href="mailto:kasper@ai-workshop.dk">kasper@ai-workshop.dk</a>
+ <p class="sans" style="margin:0;color:var(--mut)">+45 24 42 54 25 · <a href="https://www.linkedin.com/in/kasper-bergstrom">LinkedIn</a></p>
+</div></section>
 </div>
 <script src="../../../itu/js/icons.js"></script><script src="../shared.js"></script>
 <script>
 icons();udk();
-document.getElementById('vl').innerHTML=vids('vr');
-document.getElementById('st').innerHTML=SITES.map(s=>`<li><a href="${s[1]}">${s[0]}</a><span>${s[2]}</span></li>`).join('');
+fill('roles',ROLES.map(r=>`<div><b>${ico(r[0])}${r[1]}</b><p>${r[2]}</p></div>`).join(''));
+fill('boards',BOARDS.map(b=>`<div class="bo"><b>${b.t}</b><span>${b.r}</span><em>${b.y}</em></div>`).join(''));
+fill('vids',vids('vr'));
+fill('sites',SITES.map(s=>`<li><a href="${s[1]}">${s[0]}</a><span>${s[3]}</span></li>`).join(''));
 </script>
 </body></html>

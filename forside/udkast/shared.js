@@ -1,23 +1,47 @@
-/* Fælles for forsideudkastene: videoer, emner og ikoner. Videolinks mangler stadig. */
+/* Fælles data for forsideudkastene (portfolio). Specifikke videolinks mangler stadig. */
+const IMGB = '../../../itu/img/';
 const LI = 'https://www.linkedin.com/in/kasper-bergstrom';
-const VIDEOS = [
-  { t: 'Sådan kommer du i gang med AI i morgen', s: 'Kort oplæg, 3 min', u: '' },
-  { t: 'AI som sparringspartner, ikke som tekstmaskine', s: 'Klip fra workshop', u: '' },
-  { t: 'Fra AI i lommen til AI i kulturen', s: 'Arbejdsliv.ai, 5 min', u: '' }
+const LIV = 'https://www.linkedin.com/in/kasper-bergstrom/recent-activity/videos/';
+const ME = {
+  name: 'Kasper Bergstrøm',
+  line: 'Oplægsholder, e-læringskonsulent og iværksætter',
+  intro: 'Jeg arbejder i krydsfeltet mellem læring, teknologi og organisationer. Til daglig er jeg e-læringskonsulent på Københavns Universitet. Ved siden af holder jeg oplæg og workshops, sidder i bestyrelser og bygger små sites og værktøjer.',
+  mail: 'kasper@ai-workshop.dk', phone: '+45 24 42 54 25', tel: '+4524425425'
+};
+const ROLES = [
+  ['users', 'Oplæg og workshops', 'Om AI i arbejdslivet og i undervisningen. Fra 30 minutter til halve dage, på dansk og engelsk.'],
+  ['cap', 'Læring og pædagogik', 'Pædagogisk konsulent på KU og SDU siden 2018. Pædagogikum, undervisere og kompetenceudvikling.'],
+  ['route', 'Projekter og systemer', 'Implementering af digitale værktøjer, kravspecifikationer og mine egne PRINCE2- og BPMN-værktøjer.'],
+  ['video', 'Video og podcast', 'Medieproduktion siden mit første firma, Berg-Streaming. Optager, klipper og streamer selv.']
 ];
-const TOPICS = [
-  ['spark', 'AI i dit arbejdsliv', 'Hands-on workshop, hvor deltagerne arbejder med deres egne mails, dokumenter og møder.'],
-  ['cap', 'AI i undervisningen', 'Til undervisere og uddannelsesmiljøer: eksamen, feedback, AI-tutorer og ansvarlig brug.'],
-  ['users', 'Fra individ til team', 'Når nogle bliver gode til AI, ændrer det arbejdsgangene. Så skal teamet tale om det.'],
-  ['shield', 'Ansvarlig AI i praksis', 'AI-forordningen, GDPR og hvad man må lægge ind. Uden at det fylder hele dagen.']
+const BOARDS = [
+  { t: 'DM Selvstændig', r: 'Bestyrelsesmedlem i DM\u2019s sektorbestyrelse for selvstændige', y: 'To valgperioder', l: '' },
+  { t: 'Dansk Universitetspædagogisk Netværk', r: 'Bestyrelsesmedlem i DUN', y: 'Universitetspædagogik', l: '' },
+  { t: 'Københavns Universitet', r: 'Fællestillidsrepræsentant for omkring 150 AC-medarbejdere', y: 'Siden 2025', l: 'ku-mark' }
+];
+const VIDEOS = [
+  { t: 'AI i dit arbejdsliv på tre minutter', s: 'Kort video fra LinkedIn', u: '' },
+  { t: 'AI som sparringspartner', s: 'Klip fra en workshop', u: '' },
+  { t: 'Fra AI i lommen til AI i kulturen', s: 'Oplæg om individ, team og organisation', u: '' }
+];
+const SITES = [
+  ['AI Workshop', 'https://ai-workshop.dk', 'aiworkshop', 'Workshops og oplæg om generativ AI'],
+  ['universitetspædagogik.dk', 'https://universitetspædagogik.dk', 'univ', 'Videnssite om universitetspædagogik og AI'],
+  ['PixelLearning', 'https://pixellearning.dk', 'pixellearning', 'Små læringsspil i browseren'],
+  ['Berg-Streaming', 'https://berg-streaming.dk', 'berg', 'Video, podcast og streaming'],
+  ['Round QR', 'https://roundqr.dk', 'roundqr', 'Gratis generator til runde QR-koder'],
+  ['Forlaget Uldahl', 'https://forlagetuldahl.dk', 'uldahl', 'Bøger om naturen og livet i den'],
+  ['StemplerInd', 'https://stemplerind.dk', 'stemplerind', 'Tidsregistrering med NFC ved døren'],
+  ['Plejer', 'https://plejer.dk', 'plejer', 'NFC-mærker, der husker hjemmets opgaver'],
+  ['PharmaConsulting.ai', 'https://pharmaconsulting.ai', 'pharma', 'AI-rådgivning for pharma og life science']
 ];
 const CLIENTS = ['ku', 'dtu', 'au', 'itu', 'glasgow', 'sdu', 'aau'];
-const SITES = [['ai-workshop.dk', 'https://ai-workshop.dk', 'Workshops og oplæg om generativ AI'], ['universitetspædagogik.dk', 'https://universitetspædagogik.dk', 'Universitetspædagogik og AI'], ['projectmanagement.dk', 'https://projectmanagement.dk', 'Projektledelse, visuelt og med AI-prompts'], ['pixellearning.dk', 'https://pixellearning.dk', 'Små læringsspil i browseren']];
 const ico = (n, c = 'ic') => `<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 function icons() { document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${ICONS}</svg>`); }
 function vids(cls) {
-  return VIDEOS.map(v => `<a class="${cls}" ${v.u ? `href="${v.u}"` : `href="${LI}"`}><span class="thumb">${ico('video')}<i>Video kommer</i></span><b>${v.t}</b><span class="s">${v.s}</span></a>`).join('');
+  return VIDEOS.map(v => `<a class="${cls}" href="${v.u || LIV}"><span class="thumb">${ico('video')}${v.u ? '' : '<i>Link kommer</i>'}</span><b>${v.t}</b><span class="s">${v.s}</span></a>`).join('');
 }
+function fill(id, html) { const e = document.getElementById(id); if (e) e.innerHTML = html; }
 function udk() {
   const cur = location.pathname.replace(/\/$/, '').split('/').pop();
   document.body.insertAdjacentHTML('beforeend', `<div class="udk"><span>Udkast</span>${['a', 'b', 'c'].map(k => `<a href="../${k}/"${k === cur ? ' aria-current="page"' : ''}>${k.toUpperCase()}</a>`).join('')}</div>`);
