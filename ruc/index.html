@@ -257,6 +257,73 @@ footer b.name{display:block;font:800 clamp(1.8rem,4vw,2.6rem) var(--f-display);m
   .chain .arr{display:none}
 }
 
+/* sidepanel som i design C */
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.maincol{overflow-x:clip;min-width:0}
+.side{position:sticky;top:0;height:100vh;background:#13213A;color:#fff;padding:26px 16px;display:flex;flex-direction:column;gap:22px;overflow-y:auto;z-index:30}
+.who{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:#fff}
+.who img{width:80px;height:80px;border-radius:50%;object-fit:cover;object-position:50% 18%;box-shadow:0 0 0 3px #13213A,0 0 0 5px #C4930A}
+.who b{display:block;font:700 1.1rem var(--f-display)}.who small{display:block;color:#A8B4C8;font-size:.82rem;margin-top:2px}
+.vn{display:flex;flex-direction:column;gap:2px}
+.vn a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;text-decoration:none;color:#A8B4C8;font-weight:700;font-size:.95rem;line-height:1}
+.vn a .ic{width:20px;height:20px}
+.vn a:hover{background:#ffffff12;color:#fff}
+.vn a.on{background:#C4930A;color:#13213A}
+.sc{margin-top:auto;display:grid;gap:4px;font-size:.82rem}
+.sc a{display:flex;gap:10px;align-items:center;color:#A8B4C8;text-decoration:none;padding:4px 0}
+.sc a .ic{width:16px;height:16px}
+.sc a:hover{color:#F5E6B5}
+@media(max-width:960px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .side{height:auto;flex-direction:row;align-items:center;padding:10px 16px;gap:12px;overflow:visible}
+ .who{flex-direction:row;align-items:center;gap:10px}.who img{width:40px;height:40px;box-shadow:0 0 0 2px #C4930A}.who small,.sc{display:none}
+ .vn{position:fixed;left:8px;right:8px;bottom:12px;flex-direction:row;background:#13213A;border-radius:16px;padding:5px;box-shadow:0 10px 30px #0006}
+ .vn a{flex:1;flex-direction:column;gap:4px;padding:8px 1px;font-size:.66rem;justify-content:center;text-align:center}
+ body{padding-bottom:90px}
+}
+/* cv med faner som i design C */
+.cvbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);padding:6px;border-radius:14px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:none;color:var(--ink-2);font:700 .95rem var(--f-body);padding:11px 16px;border-radius:10px;cursor:pointer;display:flex;gap:8px;align-items:center;line-height:1}
+.tabs button .ic{width:1.1rem;height:1.1rem}
+.tabs button[aria-selected=true]{background:var(--navy);color:var(--on-navy)}
+.pane{display:none;position:relative;gap:10px;padding-left:28px}.pane.on{display:grid}
+.pane::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:3px;border-radius:2px;background:linear-gradient(var(--accent),var(--line))}
+.cvph{display:none}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:16px;position:relative}
+.row::before{content:"";position:absolute;left:-26px;top:30px;width:13px;height:13px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px 1fr auto 20px;gap:14px;align-items:center;padding:14px 16px}
+.row summary::-webkit-details-marker{display:none}
+.row .lg{width:52px;height:52px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:1px;overflow:hidden}
+.row .lg img{max-width:44px;max-height:40px;object-fit:contain;display:inline}
+.row .lg.n2 img,.row .lg.n3 img{max-width:15px}
+.row .lg .ic{color:var(--navy);width:24px;height:24px}
+.row b{display:block}.row summary span.s{display:block;color:var(--ink-2);font-size:.9rem}
+.row em{font-style:normal;font:700 .75rem var(--f-mono);color:var(--ink);background:var(--accent-soft);padding:5px 10px;border-radius:99px;white-space:nowrap}
+.row summary>.ic{width:20px;height:20px;color:var(--ink-2);transition:transform .3s;transform:rotate(90deg)}
+.row[open] summary>.ic{transform:rotate(-90deg)}
+.row .body{padding:0 16px 16px 82px;color:var(--ink-2);font-size:.95rem}
+.row ul{margin:0;padding-left:16px}.row li{margin:3px 0}
+.tools{display:flex;flex-wrap:wrap;gap:6px}.tools span{background:var(--paper);border-radius:99px;padding:4px 10px;font-size:.85rem}
+@media(max-width:560px){.row summary{grid-template-columns:44px 1fr 20px}.row em{display:none}.row .lg{width:44px;height:44px}.row .body{padding-left:16px}.pane{padding-left:22px}.row::before{left:-21px}.pane::before{left:6px}}
+@media print{
+  .side,.vn{display:none!important}.shell{display:block}
+  body.print-cv #ansoegning{display:none!important}
+  body.print-cv #cv{display:block!important;padding:0;background:#fff;border:0}
+  body.print-cv .cvph{display:block;font:700 13pt var(--f-display);margin:0 0 4mm}
+  body.print-cv .pane{display:grid!important;padding-left:0;gap:2mm;margin-bottom:5mm}
+  body.print-cv .pane::before,body.print-cv .row::before{display:none}
+  body.print-cv .row{break-inside:avoid;border-radius:6px}
+  body.print-cv .row summary>.ic{display:none}
+  body.print-cv .row summary{grid-template-columns:30px 1fr auto;gap:8px;padding:2mm 3mm}
+  body.print-cv .row .lg{width:30px;height:30px}
+  body.print-cv .row .lg img{max-width:26px;max-height:24px}
+  body.print-cv .row .body{padding:0 3mm 2mm 13mm;font-size:8.5pt}
+  body.print-cv .row b{font-size:9.5pt}body.print-cv .row summary span.s{font-size:8.5pt}
+  body.print-cv .row li{margin:0}
+  body.print-cv #cv .sec-head{margin:0 0 6mm;text-align:left;justify-items:start}
+}
+
 @media print{
   @page{margin:18mm 20mm}
   body{background:#fff;color:#000;font-size:10.5pt;line-height:1.5}
@@ -334,24 +401,26 @@ footer b.name{display:block;font:800 clamp(1.8rem,4vw,2.6rem) var(--f-display);m
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
   <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7"/><path d="M8 7v.01"/><path d="M12 17v-4a2.500 2.500 0 0 1 5 0v4"/><path d="M12 10v7"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
 </svg>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Til toppen">
-      <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect x="0" y="1" width="12" height="4" rx="1.5" fill="var(--navy-2)"/><rect x="6" y="8" width="14" height="4" rx="1.5" fill="var(--accent)"/><rect x="15" y="15" width="11" height="4" rx="1.5" fill="var(--navy)"/></svg>
-      Kasper Bergstrøm
-    </a>
-    <nav class="nav" aria-label="Indhold">
-      <a href="#systemer">Systemer</a>
-      <a href="#ansoegning">Ansøgning</a>
-      <a href="#match">Match</a>
-      <a href="#forloeb">Forløb</a>
-      <a href="#projekter">Projekter</a>
-      <a href="#dage">100 dage</a>
-    </nav>
-  </div>
-</header>
+<div class="shell">
+<aside class="side noprint">
+  <a class="who" href="#top"><img src="img/kasper.jpg" alt=""><span><b>Kasper Bergstrøm</b><small>Ansøgning til RUC Digital</small></span></a>
+  <nav class="vn" id="vn" aria-label="Indhold">
+    <a href="#systemer"><svg class="ic"><use href="#i-flow"/></svg><span>Systemer</span></a>
+    <a href="#ansoegning"><svg class="ic"><use href="#i-mail"/></svg><span>Ansøgning</span></a>
+    <a href="#match"><svg class="ic"><use href="#i-target"/></svg><span>Match</span></a>
+    <a href="#cv"><svg class="ic"><use href="#i-brief"/></svg><span>CV</span></a>
+    <a href="#projekter"><svg class="ic"><use href="#i-layers"/></svg><span>Projekter</span></a>
+    <a href="#dage"><svg class="ic"><use href="#i-flag"/></svg><span>100 dage</span></a>
+  </nav>
+  <div class="sc"><a href="tel:+4524425425"><svg class="ic"><use href="#i-phone"/></svg>24 42 54 25</a><a href="mailto:kasper@ai-workshop.dk"><svg class="ic"><use href="#i-mail"/></svg>kasper@ai-workshop.dk</a></div>
+</aside>
+<div class="maincol">
 
 <main id="top">
 
@@ -555,6 +624,17 @@ footer b.name{display:block;font:800 clamp(1.8rem,4vw,2.6rem) var(--f-display);m
   </div>
 </section>
 
+<section id="cv">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">CV</div>
+      <h2>Erfaring, uddannelse og mig</h2>
+    </div>
+    <div class="cvbar noprint"><div class="tabs" role="tablist" id="cvtabs"></div><button class="btn" id="cvprint" type="button"><svg class="ic"><use href="#i-print"/></svg>Gem CV som PDF</button></div>
+    <div id="cvpanes"></div>
+  </div>
+</section>
+
 <section id="match">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -619,6 +699,11 @@ footer b.name{display:block;font:800 clamp(1.8rem,4vw,2.6rem) var(--f-display);m
       <p>Egne projekter. Fra idé til drift.</p>
     </div>
     <div class="sites">
+      <a class="site reveal" href="https://projectmanagement.dk/" target="_blank" rel="noopener">
+        <div class="chrome"><i></i><i></i><i></i><span>projectmanagement.dk</span></div>
+        <img src="img/pm.jpg" alt="projectmanagement.dk" width="900" height="472">
+        <div class="t"><h3>projectmanagement.dk</h3><p>Projektledelse på almindeligt dansk.</p></div>
+      </a>
       <a class="site reveal" href="https://ai-workshop.dk/" target="_blank" rel="noopener">
         <div class="chrome"><i></i><i></i><i></i><span>ai-workshop.dk</span></div>
         <img src="img/aiworkshop.jpg" alt="ai-workshop.dk" width="900" height="472">
@@ -643,11 +728,6 @@ footer b.name{display:block;font:800 clamp(1.8rem,4vw,2.6rem) var(--f-display);m
         <div class="chrome"><i></i><i></i><i></i><span>universitetspædagogik.dk</span></div>
         <img src="img/unipaed.jpg" alt="universitetspædagogik.dk" width="900" height="472">
         <div class="t"><h3>Universitetspædagogik og AI</h3><p>AI i undervisningen, med ærlige forbehold.</p></div>
-      </a>
-      <a class="site reveal" href="https://projectmanagement.dk/" target="_blank" rel="noopener">
-        <div class="chrome"><i></i><i></i><i></i><span>projectmanagement.dk</span></div>
-        <img src="img/pm.jpg" alt="projectmanagement.dk" width="900" height="472">
-        <div class="t"><h3>projectmanagement.dk</h3><p>Projektledelse på almindeligt dansk.</p></div>
       </a>
     </div>
   </div>
@@ -720,6 +800,7 @@ footer b.name{display:block;font:800 clamp(1.8rem,4vw,2.6rem) var(--f-display);m
     </div>
   </div>
 </footer>
+</div></div>
 
 <script>
 (() => {
@@ -742,6 +823,20 @@ footer b.name{display:block;font:800 clamp(1.8rem,4vw,2.6rem) var(--f-display);m
   const noVid = () => { if (draft) { vbox.className = 'video-ph slot-ph reveal in'; vbox.innerHTML = ic('play') + 'Plads til video'; vbox.hidden = false; pitch.classList.add('has-video'); } };
   if (vid.readyState >= 1) showVid(); else if (vid.error) noVid(); else { vid.addEventListener('loadedmetadata', showVid); vid.addEventListener('error', noVid); }
 
+  // CV med faner
+  const CV = [{"g":"Joberfaring","i":"brief","items":[{"t":"Pædagogisk konsulent og e-læringskonsulent","s":"Københavns Universitet, SCIENCE, Læringsenheden","y":"2020 til nu","l":["ku-mark"],"d":["AI-specialist med kompetenceudvikling for VIP og TAP","Med i de fleste af KU’s AI-processer, herunder CRAFT","Superbruger og projektdeltager i Absalon (Canvas)","Undervisning af instruktorer i Absalon og ved semesterstart","Udvikling af streaming og hybrid undervisning","Koordinering af medieproduktion og studentermedhjælpere","Bestyrelsesmedlem i DUN, Dansk Universitetspædagogisk Netværk","Gode erfaringer med fondsansøgninger"]},{"t":"Pædagogisk konsulent","s":"Syddansk Universitet","y":"2018 til 2020","l":["sdu"],"d":["Koordinator og underviser på universitetspædagogikum med 40 til 60 deltagere","Udvikling og afholdelse af instruktorpædagogikum","Workshops om peer feedback"]},{"t":"AI Workshop","s":"Egen virksomhed, ai-workshop.dk","y":"Sideløbende","l":["aiw-mark"],"d":["79 workshops og webinarer om generativ AI for 3.593 deltagere","Kunder blandt andet KU, ITU, DTU, RUC, Aarhus Universitet og University of Glasgow","Også kommuner, faglige organisationer, pharma og private virksomheder","Fokus på deltagernes egne opgaver: prøv, reflektér, justér","Desuden Berg-Streaming og PharmaConsulting.ai"]},{"t":"Fællestillidsrepræsentant","s":"AC-TAP, Frederiksberg Campus, KU","y":"Siden 2025","l":["ku-mark"],"d":["Repræsenterer omkring 150 medlemmer","Dialog med ledelsen om organisationsændringer, løn og vilkår"]},{"t":"Tidligere jobs","s":"Studenterjob, lærervikar og andet","y":"Før 2018","l":["aau-mark","dtu","ku-mark"],"d":["Studievejleder på Aalborg Universitet","Implementering af LMS på DTU","Lærervikar","AV, print og kopi på KU","Oplæg for gymnasieelever"]}]},{"g":"Uddannelse","i":"cap","items":[{"t":"Cand.it. i IT, Læring og Organisatorisk Omstilling","s":"Aalborg Universitet","y":"2016 til 2018","l":["aau-mark"],"d":["Speciale: implementering af et nyt LMS på DTU","Projekt: LMS-design for University of Jordan","Projekt: LMS-implementering for DTU LearningLab"]},{"t":"BA i pædagogik","s":"Københavns Universitet","y":"2011 til 2015","l":["ku-mark"],"d":["Valgfag i Project Management, Digital Design, Virksomhedsretorik og HRM"]},{"t":"Efteruddannelse","s":"FutureLearn og Google","y":"4 kurser","ic":"book","d":["The Online Educator: People and Pedagogy","Making Blended Education Work","The Power of Podcasting for Storytelling","Grundlæggende digital marketing (Google)"]}]},{"g":"Personligt","i":"heart","items":[{"t":"Sprog","s":"Dansk og engelsk","y":"2 sprog","ic":"lang","d":["Dansk: førstesprog","Engelsk: flydende, også som undervisningssprog"]},{"t":"Værktøjer","s":"Det jeg bruger i hverdagen","y":"16+","ic":"monitor","tools":["Absalon / Canvas","Articulate Rise","MS365 og Copilot","ChatGPT","Claude","NotebookLM","Zoom","FeedbackFruits","Canva","Premiere Pro","OBS","ElevenLabs","WordPress","GitHub","Synthesia","DeepL"]},{"t":"Familie, friluftsliv og nørderi","s":"Amager, København","y":"","ic":"heart","d":["Bor på Amager med min kone og vores to børn","Glad for udstyr og nørderi, både friluftsudstyr og teknologi","Foto og video er både hobby og arbejde"]}]}];
+  const e2 = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const cic = n => `<svg class="ic"><use href="#i-${n}"/></svg>`;
+  $('cvtabs').innerHTML = CV.map((g,i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-i="${i}">${cic(g.i)}${e2(g.g)}</button>`).join('');
+  $('cvpanes').innerHTML = CV.map((g,i)=>`<h3 class="cvph">${e2(g.g)}</h3><div class="pane${i===0?' on':''}" role="tabpanel">${g.items.map((x,k)=>`<details class="row"${i===0&&k===0?' open':''}><summary><span class="lg n${x.l?x.l.length:1}">${x.l?x.l.map(n=>`<img src="img/org/${n}.png" alt="">`).join(''):cic(x.ic||'check')}</span><div><b>${e2(x.t)}</b><span class="s">${e2(x.s)}</span></div>${x.y?`<em>${e2(x.y)}</em>`:'<i></i>'}${cic('chev')}</summary><div class="body">${x.tools?`<div class="tools">${x.tools.map(t=>`<span>${e2(t)}</span>`).join('')}</div>`:`<ul>${x.d.map(d=>`<li>${e2(d)}</li>`).join('')}</ul>`}</div></details>`).join('')}</div>`).join('');
+  const tbs=[...document.querySelectorAll('#cvtabs button')],pns=[...document.querySelectorAll('#cvpanes .pane')];
+  tbs.forEach(b=>b.onclick=()=>{tbs.forEach(x=>x.setAttribute('aria-selected',x===b));pns.forEach((p,i)=>p.classList.toggle('on',i==b.dataset.i))});
+  $('cvprint').onclick = () => { document.body.classList.add('print-cv'); document.querySelectorAll('#cv details').forEach(d=>d.open=true); setTimeout(()=>window.print(),50); };
+  window.addEventListener('afterprint', () => document.body.classList.remove('print-cv'));
+  // sidepanel: marker aktiv sektion
+  const vl=[...document.querySelectorAll('#vn a')],vs=vl.map(a=>document.querySelector(a.getAttribute('href')));
+  let vt=false;const vu=()=>{vt=false;let k=-1;vs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<160)k=i});vl.forEach((a,j)=>a.classList.toggle('on',j===k))};
+  addEventListener('scroll',()=>{if(!vt){vt=true;requestAnimationFrame(vu)}},{passive:true});vu();
   // print: hele ansøgningen
   const full = $('full');
   window.addEventListener('beforeprint', () => { full.open = true; });
