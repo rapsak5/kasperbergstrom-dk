@@ -10,36 +10,32 @@ const C = {
   short: 'KP',
   appH: 'I lærer, mens I gør det. Det gør jeg også.',
   h1: ['AI fra pilot', 'til hverdag.', 'Med brugerne.'],
-  lead: 'Jeg har lært 3.593 medarbejdere og ledere at bruge generativ AI. Nu vil jeg lede de projekter, der får løsningerne helt ind i hverdagen på KP.',
+  lead: 'Jeg underviser i generativ AI. Nu vil jeg lede de projekter, der får løsningerne helt ind i hverdagen på KP.',
   badge: ['AI-specialist og e-læringskonsulent', 'Københavns Universitet siden 2020'],
-  stats: [
-    { n: 79, l: 'AI-workshops og webinarer' },
-    { n: 3593, l: 'deltagere' },
-    { n: 8, l: 'år med digitale løsninger på universiteter' },
-    { n: 9, l: 'sites og værktøjer, de fleste bygget med AI' }
+  systemsTag: 'Bygget selv',
+  systems: [
+    { k: 'PRINCE2', n: 'Projektstyring', p: 'Hele projektet på ét kontrolpanel.', chips: ['Faser og tolerancer', 'Risici og beslutninger', 'Bot, der kender næste skridt'], u: 'prince/', img: 'img/prince.jpg' },
+    { k: 'BPMN', n: 'Procesværktøj', p: 'Tegn en proces uden at kunne BPMN.', chips: ['Byg med spørgsmål', 'Afspil en sag', 'Tjek for fejl'], u: 'bpmn/', img: 'img/bpmn.jpg' }
   ],
   rolesH: 'Ét opslag. To stillinger.',
   roles: [
-    { k: 'AI og data', tag: 'Mit førstevalg', i: 'spark', e: ['79 AI-workshops for 3.593 deltagere', 'Kravspecifikation til AI-løsninger', 'AI-forordningen og GDPR i al undervisning'] },
+    { k: 'AI og data', tag: 'Mit førstevalg', i: 'spark', e: ['Underviser i generativ AI', 'Kravspecifikation til AI-løsninger', 'AI-forordningen og GDPR i al undervisning'] },
     { k: 'Digital læring', tag: 'Passer også', i: 'cap', e: ['Superbruger og projektdeltager i Canvas på KU', 'Speciale: nyt LMS på DTU', 'Tæt på undervisere og studerende siden 2018'] }
   ],
   facts: [
-    'Har lært 3.593 medarbejdere og ledere at bruge generativ AI',
+    'Underviser medarbejdere og ledere i generativ AI',
     'Har taget en AI-løsning fra behov til kravspecifikation og leverandør',
     'Otte år med digitale løsninger til undervisere og studerende',
-    'Underviser i AI-forordningen, GDPR og hvad man må lægge ind'
+    'Har bygget egne systemer til PRINCE2 og BPMN'
   ],
   letter: {
-    to: 'Til Birgitte Basse Gade, leder af Forretnings-IT',
+    to: 'Til teamet i Forretnings-IT',
     p: [
-      'Kære Birgitte Basse Gade',
-      'Jeg søger stillingen som projektleder med fokus på AI og data. Den brede digitale stilling ligger også tæt på det, jeg laver i dag, så jeg er åben for begge.',
-      'I skriver, at I lærer, mens I gør det. Sådan arbejder jeg også. Jeg har holdt 79 workshops og webinarer om generativ AI for 3.593 deltagere, og de starter altid med deltagernes egne opgaver: prøv, reflektér, justér. Men når jeg pakker sammen efter tre timer, er det op til andre at få det til at hænge ved. Jeres stilling handler om netop den del: at afprøve AI-løsninger og få dem helt ind i hverdagen.',
-      'Derfor KP. I uddanner lærere, pædagoger, sygeplejersker og socialrådgivere. Når en løsning virker hos jer, giver den tid tilbage til dem, der underviser, og de studerende tager gode vaner med ud i praksis.',
-      'Jeg arbejder med AI-løsninger fra behov til drift. Sammen med ADHD-foreningen har jeg afdækket behovene, skrevet kravspecifikationen til et transskriptionsværktøj og arbejder på en vidensassistent bygget på foreningens egen viden. Det er et AI-fundament i lille skala: Hvilke data må løsningen bruge? Hvordan beskytter vi dem? Og hvordan kommer den ind i hverdagen? På Københavns Universitet har jeg været med i CRAFT om ansvarlig brug af generativ AI og skrevet indstillinger til ledelsen.',
-      'Projektledelsen har jeg både fra uddannelsen og fra praksis: valgfag i projektledelse på CBS, en cand.it. i IT, Læring og Organisatorisk Omstilling og et speciale om at implementere et nyt LMS på DTU. Mine egne produkter bygger jeg i korte forløb og retter til efter brugernes feedback. StemplerInd startede som mit eget behov på KU og er i dag et produkt.',
-      'Jeg har arbejdet otte år på universiteter, seks af dem på Københavns Universitet. Jeg er vant til at stå mellem undervisere, studerende, administration, it og leverandører. Som fællestillidsrepræsentant for omkring 150 AC-medarbejdere kender jeg beslutningsveje og forandringer, der skal forankres, før de virker.',
-      'Jeg vil meget gerne fortælle mere til en samtale.'
+      'Jeg søger stillingen som projektleder med fokus på AI og data. Den brede digitale stilling ligger også tæt på det, jeg laver i dag.',
+      'I skriver, at I lærer, mens I gør det. Sådan er mine workshops om generativ AI også bygget: prøv, reflektér, justér. Men når workshoppen er slut, er det op til andre at få det til at hænge ved. Det er den del, jeg gerne vil lede hos jer: at afprøve løsningerne og få dem helt ind i hverdagen.',
+      'Det har jeg prøvet i lille skala. Sammen med ADHD-foreningen har jeg afdækket behov, skrevet kravspecifikation til et transskriptionsværktøj og arbejder på en vidensassistent. Hvilke data må løsningen bruge? Hvordan beskytter vi dem? Og hvordan kommer den i brug?',
+      'Projektledelsen har jeg fra CBS, fra min cand.it. og fra et speciale om at implementere et nyt LMS. Og fra otte år på universiteter, hvor jeg til daglig står mellem undervisere, studerende, administration, it og leverandører.',
+      'Jeg fortæller gerne mere til en samtale.'
     ],
     note: 'Denne ansøgning er (selvfølgelig) udarbejdet med AI som sparringspartner til idéudvikling og korrekturlæsning.'
   },
@@ -49,7 +45,7 @@ const C = {
     { t: 'Afprøve og indføre AI-løsninger', i: 'spark', e: ['Kravspec til transskription og vidensassistent, ADHD-foreningen', 'Med i CRAFT om generativ AI på KU', 'Bygger egne AI-tutorer og agenter'] },
     { t: 'Data og sikkerhed fra start', i: 'shield', e: ['AI-forordningen og GDPR er fast del af mine workshops', 'Hvad må man lægge ind, og hvorfor', 'Data og sikkerhed i leverandørvalg'] },
     { t: 'Brugerbehov og brugertest', i: 'ear', e: ['Behovsafdækning med medarbejdere og ledelse', 'Retter til efter feedback fra deltagerne', 'Pædagogisk uddannet'] },
-    { t: 'Workshops', i: 'users', e: ['79 workshops og webinarer', 'Deltagerne arbejder med egne opgaver', 'Fra 30 minutter til halve dage'] },
+    { t: 'Workshops', i: 'users', e: ['79 workshops for 3.593 deltagere', 'Deltagerne arbejder med egne opgaver', 'Fra 30 minutter til halve dage'] },
     { t: 'Leverandører, udviklere og brugere', i: 'share', e: ['Står til daglig mellem undervisere, administration og it', 'Fra behov til krav til leverandør', 'Fællestillidsrepræsentant for omkring 150'] },
     { t: 'Større uddannelsesorganisation', i: 'cap', e: ['Seks år på Københavns Universitet', 'To år på Syddansk Universitet', 'Kunder: ITU, DTU, RUC og Aarhus Universitet'] }
   ],
@@ -59,16 +55,15 @@ const C = {
     { k: 'Behov', i: 'ear', d: 'Jeg spørger dem, der skal bruge løsningen.', x: 'ADHD-foreningen: behov afdækket i hele organisationen.' },
     { k: 'Data', i: 'layers', d: 'Hvilke data må løsningen bruge? Det afgør vi først.', x: 'Fast punkt i mine workshops: Hvad må man lægge ind?' },
     { k: 'Pilot', i: 'spark', d: 'Lille, hurtig og med rigtige opgaver.', x: 'StemplerInd startede som mit eget behov på KU.' },
-    { k: 'Brugertest', i: 'users', d: 'Studerende og medarbejdere prøver. Vi retter til.', x: '79 workshops efter samme opskrift: prøv, reflektér, justér.' },
+    { k: 'Brugertest', i: 'users', d: 'Studerende og medarbejdere prøver. Vi retter til.', x: 'Mine workshops følger samme opskrift: prøv, reflektér, justér.' },
     { k: 'Hverdag', i: 'check', d: 'Udrulning, oplæring og opfølgning i praksis.', x: 'Nye værktøjer taget i brug på KU siden 2020.' }
   ],
   flowBar: 'Sikkerhed og stabil drift er med fra første trin',
-  quote: ['Vi lærer, mens vi gør det.', 'Fra jeres opslag. Sådan er mine workshops også bygget.'],
   cv: [
     { g: 'Joberfaring', i: 'brief', items: [
       { t: 'Pædagogisk konsulent og e-læringskonsulent', s: 'Københavns Universitet, SCIENCE, Læringsenheden', y: '2020 til nu', l: ['ku-mark'], d: ['AI-specialist med kompetenceudvikling for VIP og TAP', 'Med i de fleste af KU\u2019s AI-processer, herunder CRAFT', 'Superbruger og projektdeltager i Absalon (Canvas)', 'Undervisning af instruktorer i Absalon og ved semesterstart', 'Udvikling af streaming og hybrid undervisning', 'Koordinering af medieproduktion og studentermedhjælpere', 'Bestyrelsesmedlem i DUN, Dansk Universitetspædagogisk Netværk', 'Gode erfaringer med fondsansøgninger'] },
       { t: 'Pædagogisk konsulent', s: 'Syddansk Universitet', y: '2018 til 2020', l: ['sdu'], d: ['Koordinator og underviser på universitetspædagogikum med 40 til 60 deltagere', 'Udvikling og afholdelse af instruktorpædagogikum', 'Workshops om peer feedback'] },
-      { t: 'AI Workshop', s: 'Egen virksomhed, ai-workshop.dk', y: 'Sideløbende', l: ['aiw-mark'], d: ['79 workshops og webinarer om generativ AI for 3.593 deltagere', 'Kunder blandt andet KU, ITU, DTU, RUC, Aarhus Universitet og University of Glasgow', 'Også kommuner, faglige organisationer, pharma og private virksomheder', 'Fokus på deltagernes egne opgaver: prøv, reflektér, justér', 'Desuden Berg-Streaming og PharmaConsulting.ai'] },
+      { t: 'AI Workshop', s: 'Egen virksomhed, ai-workshop.dk', y: 'Sideløbende', l: ['aiw-mark'], d: ['Workshops og webinarer om generativ AI', 'Kunder blandt andet KU, ITU, DTU, RUC, Aarhus Universitet og University of Glasgow', 'Også kommuner, faglige organisationer, pharma og private virksomheder', 'Fokus på deltagernes egne opgaver: prøv, reflektér, justér', 'Desuden Berg-Streaming og PharmaConsulting.ai'] },
       { t: 'Bestyrelser og tillidsposter', s: 'DM Selvstændig, DUN og KU', y: 'Sideløbende', ic: 'users', d: ['Bestyrelsesmedlem i DM Selvstændig, DM\u2019s sektorbestyrelse for selvstændige, i to valgperioder', 'Bestyrelsesmedlem i DUN, Dansk Universitetspædagogisk Netværk', 'Fællestillidsrepræsentant for omkring 150 AC-medarbejdere på Frederiksberg Campus, KU, siden 2025', 'Budgetter, strategi, kongresforslag og ledelsesdialog: projekter med mange ejere'] },
       { t: 'Tidligere jobs', s: 'Studenterjob, lærervikar og andet', y: 'Før 2018', l: ['aau-mark', 'dtu', 'ku-mark'], d: ['Studievejleder på Aalborg Universitet', 'Implementering af LMS på DTU', 'Lærervikar', 'AV, print og kopi på KU', 'Oplæg for gymnasieelever'] }
     ]},
@@ -94,8 +89,7 @@ const C = {
   ],
   projects: [
     { n: 'Vidensassistent for ADHD-foreningen', p: 'Behovsafdækning og kravspec til AI-løsninger.', icon: 'ear', mark: 'ADHD', u: 'https://adhd.dk', d: 'adhd.dk' },
-    { n: 'CRAFT, Københavns Universitet', p: 'Ansvarlig brug af generativ AI i undervisningen.', logo: 'org/ku.png', u: '' },
-    { n: 'PRINCE2- og BPMN-system', p: 'Mine egne AI-understøttede projektværktøjer.', icon: 'route', mark: 'PM', u: 'https://xn--kasperbergstrm-2qb.dk/ruc/prince/', d: 'kasperbergstrøm.dk/ruc/prince' }
+    { n: 'CRAFT, Københavns Universitet', p: 'Ansvarlig brug af generativ AI i undervisningen.', logo: 'org/ku.png', u: '' }
   ],
   contact: {
     h: 'Skal vi tage en snak?',
