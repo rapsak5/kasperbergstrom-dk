@@ -45,20 +45,35 @@ aside{position:sticky;top:0;height:100vh;background:var(--navy);color:#fff;paddi
 .who .mono{display:grid;margin:0;line-height:1;color:var(--y);width:84px;height:84px;font-size:28px;box-shadow:0 0 0 3px var(--navy),0 0 0 5px var(--y)}
 .sig .mono{display:grid;line-height:1;color:var(--y);width:48px;height:48px;font-size:16px;background:var(--navy)}
 @media(max-width:960px){.who .mono{display:grid;width:40px;height:40px;font-size:14px;box-shadow:0 0 0 2px var(--y)}}
+/* systemer øverst */
+.t.sys{grid-column:span 2;padding:0;display:grid;grid-template-columns:44% 1fr;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
+.t.sys:hover{transform:translateY(-3px);box-shadow:0 14px 34px #0d1a3114}
+.sys .sh{background:var(--navy);overflow:hidden;min-height:190px}
+.sys .sh img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block;transition:transform .6s}
+.sys:hover .sh img{transform:scale(1.04)}
+.sys .tx{padding:20px 22px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.sys .sk{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--y)}
+.sys .sk .ic{width:16px;height:16px}
+.sys h2{font-size:22px}
+.sys p{margin:0;color:var(--mut);font-size:15px;line-height:1.35}
+.sys ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sys li{background:var(--bg);border-radius:99px;padding:4px 10px;font-size:13px}
+.sys .go{margin-top:6px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:99px;padding:9px 16px;font-weight:700;font-size:14px}
+.sys .go .ic{color:var(--y);width:16px;height:16px}
 /* roller */
-.t.roles{grid-row:span 2;display:flex;flex-direction:column;gap:16px;padding:26px 22px}
-.roles h2{font-size:22px;line-height:1.15}
-.rsw{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:5px;border-radius:14px}
-.rsw button{border:0;background:none;font:700 14px Arial;color:var(--mut);padding:11px 6px;border-radius:10px;cursor:pointer;line-height:1.1}
-.rsw button[aria-pressed=true]{background:var(--navy);color:#fff}
-.rp{display:none;flex-direction:column;gap:14px;flex:1}.rp.on{display:flex;animation:fade .4s}
-.rp .ri{width:72px;height:72px;border-radius:50%;background:var(--y);color:var(--navy);display:grid;place-items:center}
-.rp .ri .ic{width:32px;height:32px;stroke-width:1.7}
-.rp .rt{align-self:flex-start;font-size:12px;font-weight:700;background:var(--ys);color:var(--navy);padding:5px 10px;border-radius:99px}
-.rp ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.rp li{display:flex;gap:10px;font-size:15px;line-height:1.35;font-weight:700}
-.rp li .ic{color:var(--y);width:20px;height:20px;margin-top:1px}
-@media(max-width:900px){.t.roles{grid-column:span 2;grid-row:auto}}
+.t.roles{grid-column:span 4;display:grid;grid-template-columns:auto 1fr 1fr;gap:14px 28px;align-items:center;padding:24px 28px}
+.roles h2{font-size:22px;line-height:1.15;max-width:9ch}
+.rp{display:grid;grid-template-columns:56px 1fr;gap:6px 16px;align-items:center;background:var(--bg);border-radius:18px;padding:16px 18px}
+.rp .ri{width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--y);display:grid;place-items:center}
+.rp:first-of-type .ri{background:var(--y);color:var(--navy)}
+.rp .ri .ic{width:26px;height:26px;stroke-width:1.7}
+.rp b{font-size:18px;display:block;line-height:1.2}
+.rp .rt{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;background:var(--ys);color:var(--navy);padding:4px 10px;border-radius:99px}
+.rp ul{grid-column:1/-1;list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.rp li{display:flex;gap:8px;font-size:14px;line-height:1.35;color:var(--mut)}
+.rp li .ic{color:var(--y);width:18px;height:18px;margin-top:1px}
+@media(max-width:1180px){.t.sys{grid-template-columns:1fr}.sys .sh{min-height:0;aspect-ratio:16/8}}
+@media(max-width:900px){.t.sys{grid-column:span 2}.t.roles{grid-column:span 2;grid-template-columns:1fr}.roles h2{max-width:none}}
 /* forløb */
 .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-bottom:18px}
 .flow::before{content:"";position:absolute;left:10%;right:10%;top:38px;height:4px;border-radius:2px;background:var(--line)}
@@ -99,9 +114,9 @@ dialog::backdrop{background:#0d1a3199}
 /* bento hero */
 .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(120px,auto);gap:14px;padding-top:24px}
 .t{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative;overflow:hidden}
-.t.intro{grid-column:span 3;grid-row:span 2;background:var(--navy);color:#fff;border:0;padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.t.intro{grid-column:span 2;grid-row:span 2;background:var(--navy);color:#fff;border:0;padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
 .intro .k{color:#c9d4e8;font-size:14px}.intro .k b{color:var(--y2)}
-.intro h1{font-size:clamp(34px,5.4vw,64px)}
+.intro h1{font-size:clamp(32px,4.2vw,54px)}
 .intro h1 em{font-style:normal;color:var(--y)}
 .intro h1{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 @media(max-width:520px){.intro h1{font-size:27px}}
@@ -187,7 +202,7 @@ dialog::backdrop{background:#0d1a3199}
 .site:hover .sh img{transform:scale(1.04)}
 .site .tx{padding:16px 18px}
 .site h3{font-size:16px}.site p{margin:4px 0 0;font-size:14px;color:var(--mut)}
-.projs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.projs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
 .pj{background:var(--navy);color:#fff;border-radius:var(--r);padding:20px;display:flex;gap:14px;align-items:center;text-decoration:none}
 .pj .pl{width:64px;height:64px;border-radius:16px;background:#fff;display:grid;place-items:center;flex:none;padding:8px}
 .pj .pl img{max-width:100%;max-height:100%;object-fit:contain}
@@ -231,12 +246,11 @@ document.getElementById('top').innerHTML=`
  <div class="t intro rv"><div class="k">${esc(C.to)} · <b>${esc(C.job)}</b></div>
   <h1>${esc(C.h1[0])}<br><em>${esc(C.h1[1])}</em><br>${esc(C.h1[2])}</h1>
   <p>${esc(C.lead)}</p>
-  <div class="btns"><a class="btn y" href="#ansoegning">Læs ansøgningen ${ico('chev')}</a><a class="btn o" href="#forloeb">Se mit forløb</a></div></div>
- ${C.photo?`<div class="t pic rv"><div class="circ"><img src="${IMG}portraet.jpg" alt="Portræt af Kasper Bergstrøm"></div><div class="bdg">${ico('cap')}<span><b>${esc(C.badge[0])}</b><br>${esc(C.badge[1])}</span></div></div>`:`<div class="t roles rv"><h2>${esc(C.rolesH)}</h2>
-  <div class="rsw" role="group" aria-label="Vælg stilling">${C.roles.map((r,i)=>`<button type="button" aria-pressed="${i===0}" data-r="${i}">${esc(r.k)}</button>`).join('')}</div>
-  ${C.roles.map((r,i)=>`<div class="rp${i===0?' on':''}"><div class="ri">${ico(r.i)}</div><span class="rt">${esc(r.tag)}</span><ul>${r.e.map(e=>`<li>${ico('check')}<span>${esc(e)}</span></li>`).join('')}</ul></div>`).join('')}
- </div>`}
- ${C.stats.map(s=>`<div class="t st rv"><b data-n="${s.n}">${fmt(s.n)}</b><span>${esc(s.l)}</span></div>`).join('')}
+  <div class="btns"><a class="btn y" href="#ansoegning">Læs ansøgningen ${ico('chev')}</a><a class="btn o" href="#match">Se match</a></div></div>
+ ${C.systems.map(x=>`<a class="t sys rv" href="${x.u}"><div class="sh"><img src="${x.img}" alt="Skærmbillede af mit ${esc(x.k)}-system"></div><div class="tx"><span class="sk">${ico('spark')}${esc(C.systemsTag)} · ${esc(x.k)}</span><h2>${esc(x.n)}</h2><p>${esc(x.p)}</p><ul>${x.chips.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><span class="go">Prøv systemet ${ico('ext')}</span></div></a>`).join('')}
+ <div class="t roles rv"><h2>${esc(C.rolesH)}</h2>
+  ${C.roles.map(r=>`<div class="rp"><div class="ri">${ico(r.i)}</div><div><b>${esc(r.k)}</b><span class="rt">${esc(r.tag)}</span></div><ul>${r.e.map(e=>`<li>${ico('check')}<span>${esc(e)}</span></li>`).join('')}</ul></div>`).join('')}
+ </div>
 </div></div>
 
 <section id="ansoegning"><div class="w">
@@ -244,9 +258,7 @@ document.getElementById('top').innerHTML=`
  <div class="app">
   <div class="facts">${C.facts.map(f=>`<div class="fa rv">${ico('check')}<span>${esc(f)}</span></div>`).join('')}</div>
   <article class="paper rv" id="paper"><div class="to">${esc(L.to)}</div>
-   ${L.p.slice(0,4).map(p=>`<p>${esc(p)}</p>`).join('')}
-   <button class="rd" type="button" id="rd">Læs resten af brevet ${ico('chev')}</button>
-   <div class="more"><div>${L.p.slice(4).map(p=>`<p>${esc(p)}</p>`).join('')}<p class="note">${esc(L.note)}</p></div></div>
+   ${L.p.map(p=>`<p>${esc(p)}</p>`).join('')}<p class="note">${esc(L.note)}</p>
    <div class="sig">${face()}<div><b>${esc(C.name)}</b><span>${esc(C.contact.phone)} · ${esc(C.contact.mail)}</span></div></div>
   </article>
  </div>
@@ -262,7 +274,6 @@ document.getElementById('top').innerHTML=`
  <div class="flow" role="tablist" id="flow">${C.flow.map((f,i)=>`<button class="fs" type="button" role="tab" aria-selected="${i===0}" data-f="${i}"><span class="fc">${ico(f.i)}</span><small>TRIN ${i+1}</small>${esc(f.k)}</button>`).join('')}</div>
  <div class="fp rv" id="fp" aria-live="polite"></div>
  <div class="fbar rv">${ico('shield')}<span>${esc(C.flowBar)}</span></div>
- <div class="qt rv"><b>»${esc(C.quote[0])}«</b><span>${esc(C.quote[1])}</span></div>
 </div></section>
 
 <section id="cv"><div class="w">
@@ -282,12 +293,9 @@ document.getElementById('top').innerHTML=`
  <div class="ways"><a class="way" href="tel:${C.contact.tel}">${ico('phone')}${esc(C.contact.phone)}</a><a class="way" href="mailto:${C.contact.mail}">${ico('mail')}${esc(C.contact.mail)}</a><a class="way" href="https://${C.contact.web}">${ico('globe')}${esc(C.contact.web)}</a></div>
 </div></div></section>
 <footer><div class="w"><span>${esc(C.foot[0])}</span><span>${esc(C.foot[1])}</span></div></footer>`;
-document.getElementById('rd').onclick=()=>document.getElementById('paper').classList.add('open');
 const links=[...document.querySelectorAll('#vn a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 let tk=false;const upd=()=>{tk=false;let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)k=i});links.forEach((a,j)=>a.classList.toggle('on',j===k))};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();
-const rb=[...document.querySelectorAll('.rsw button')],rps=[...document.querySelectorAll('.rp')];
-rb.forEach(b=>b.onclick=()=>{rb.forEach(x=>x.setAttribute('aria-pressed',x===b));rps.forEach((p,i)=>p.classList.toggle('on',i==b.dataset.r))});
 const fb=[...document.querySelectorAll('.fs')],fp=document.getElementById('fp');
 const showF=i=>{fb.forEach((x,j)=>x.setAttribute('aria-selected',j===i));const f=C.flow[i];fp.innerHTML=`<h3>${esc(f.d)}</h3><div class="fx">${ico('check')}<span><b>Min erfaring</b>${esc(f.x)}</span></div>`};
 fb.forEach((b,i)=>b.onclick=()=>showF(i));showF(0);
