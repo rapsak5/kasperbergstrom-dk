@@ -1,0 +1,26 @@
+/* Tema: mørkeblå og gul med runde hjørner. Lægges oven på app.css. */
+.logo-mark{background:var(--y);color:var(--char);border-radius:10px}
+.me{background:var(--y)!important;color:var(--char)!important}
+.projsel,.search-btn,.role select,.iconbtn,.terms{border-radius:10px}
+.projsel{border-color:#2B4470}
+.btn,.in,select.in,textarea.in,.tabs button,.pchip,.chip,.fchip,.pal-i,.typ-b,.tsw-b,.srch-in,.srch-in input{border-radius:10px}
+.btn.sm{border-radius:8px}
+.hero .btn,.btns .btn{border-radius:99px}
+.hero .btn.pri{background:var(--y);border-color:var(--y);color:var(--char)}
+.hero .btn.out{border-color:#ffffff55}
+.hero{border-radius:22px}
+.vid{display:none}
+.hero{grid-template-columns:1fr}
+.step::before{border-radius:50%}
+.ph-ic,.pg-ic,.hd-ic,.page-ic{border-radius:12px}
+.card,.deepcard,.empty,.tbl-wrap,.pmap,.gantt,.kcol,.modal,.pguide,.pop,.doc,.step,.fieldset,.bc-opt,.why,.exp,.org-box,.tol,
+.way,.tpl,.pcard,.stepper,.five,.feat,.step3,.tipbox,.coach,.stat,.xtile,.symb,.rule,.wstart,.pnew,.g3-prev,.rc,.hero-st,.hero-d,.ed-bar,.ed-pal,.ed-zoom,.ed-help,.pp-h,.tstat,.tck,.symd-ex,.nar-d,.srow,.iss-i,.stb,.stp{border-radius:16px}
+.kcard,.proc,.lane,.banner,.toast,.ai-it,.li,.inl,pre.xml,.tpl-img,.pthumb,.g-bar{border-radius:10px}
+.tbl-wrap{overflow:hidden}
+.pill,.ai-badge,.vid .tag,.yn{border-radius:99px}
+.nav a{border-radius:10px;margin:0 8px}
+.nav a.on,.nav a[aria-current]{box-shadow:inset 3px 0 0 var(--y)}
+.step>b,.step .n,.step3 .n{border-radius:50%}
+#pb-panel{border-radius:18px;overflow:hidden}
+a{color:var(--deep-2)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
